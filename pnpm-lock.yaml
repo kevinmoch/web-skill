@@ -200,14 +200,14 @@ importers:
         specifier: ^5.0.4
         version: 5.2.0(vite@6.4.5(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)(yaml@2.9.1))
       '@webskill/chatbot':
-        specifier: ^0.31.0
-        version: 0.31.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@lit/context@1.1.6)(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@webskill/sdk@0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(assistant-cloud@0.1.43)(immer@11.2.9)(mermaid@12.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(vite@6.4.5(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)(yaml@2.9.1))(zod@4.6.7)(zustand@5.0.16(@types/react@19.3.0)(immer@11.2.9)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
+        specifier: ^0.32.0
+        version: 0.32.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@lit/context@1.1.6)(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@webskill/sdk@0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(assistant-cloud@0.1.43)(immer@11.2.9)(mermaid@12.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(vite@6.4.5(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)(yaml@2.9.1))(zod@4.6.7)(zustand@5.0.16(@types/react@19.3.0)(immer@11.2.9)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
       '@webskill/console':
-        specifier: ^0.25.0
-        version: 0.25.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react@19.3.0)(@webskill/sdk@0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(mermaid@12.2.0)(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
+        specifier: ^0.26.0
+        version: 0.26.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react@19.3.0)(@webskill/sdk@0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(mermaid@12.2.0)(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)
       '@webskill/sdk':
-        specifier: ^0.34.2
-        version: 0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+        specifier: ^0.35.0
+        version: 0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       buffer:
         specifier: 6.0.3
         version: 6.0.3
@@ -2278,15 +2278,15 @@ packages:
     peerDependencies:
       vite: ^4.2.0 || ^5.0.0 || ^6.0.0 || ^7.0.0 || ^8.0.0
 
-  '@webskill/chatbot@0.31.0':
-    resolution: {integrity: sha512-dry8k4TR7tAObBrD2qcODgm3MihnkSCavaVxlXDgD4XPSdHB+h1lUUkR+SWI2C21XaWjSA1TFogay4QM15QC4A==}
+  '@webskill/chatbot@0.32.0':
+    resolution: {integrity: sha512-KTWZUK4AxNZjJFbnWofzckUu36S+9RRnvIjNokffmYBAgTwtLonBd/7TDNw0W2qX1c2wNmxiSeCRroi1zblLPw==}
     peerDependencies:
       '@a2ui/lit': ^0.10.2
       '@a2ui/markdown-it': '>=0.1.0 <0.1.2'
       '@a2ui/web_core': ^0.10.5
       '@lit/context': ^1.1.0
       '@openuidev/react-lang': 0.2.8
-      '@webskill/sdk': ^0.34.0
+      '@webskill/sdk': ^0.35.0
       mermaid: ^12.0.0
       react: '>=19.0.0'
       react-dom: '>=19.0.0'
@@ -2310,15 +2310,15 @@ packages:
       zod:
         optional: true
 
-  '@webskill/console@0.25.0':
-    resolution: {integrity: sha512-RfLbctLEvfm7mV9FhU0ZFhOXc+VgFDxi0O5CgplWk+AuNQrouj6wJf6k7VQhE0Heh1ezejTjC83ExisFaNsvZQ==}
+  '@webskill/console@0.26.0':
+    resolution: {integrity: sha512-DKQBeNlBSY5s45i45PliHChqVp3uPXSVWK9ETrJbfRd/PGFSi6f0dQXud6FDG1bdpGKL3ypjDcPXDHQwQvWW1A==}
     peerDependencies:
       '@a2ui/lit': ^0.10.2
       '@a2ui/markdown-it': '>=0.1.0 <0.1.2'
       '@a2ui/web_core': ^0.10.5
       '@monaco-editor/react': '>=4.0.0'
       '@openuidev/react-lang': 0.2.8
-      '@webskill/sdk': ^0.34.0
+      '@webskill/sdk': ^0.35.0
       mermaid: ^12.0.0
       monaco-editor: '>=0.52.0'
       react: '>=19.0.0'
@@ -2339,8 +2339,8 @@ packages:
       monaco-editor:
         optional: true
 
-  '@webskill/sdk@0.34.2':
-    resolution: {integrity: sha512-dYUUMtN6jJPx3wru5qYSoCm6hT6iUWr2LGamhL2ngXja8VVY3X+E0hh/B9APn52rJuW/oZcZ9E/vXv+c7jj7Zw==}
+  '@webskill/sdk@0.35.0':
+    resolution: {integrity: sha512-fvt/aFzsmyLUhxB3kPjiO743Qb7mik04XclrP/5GxSO0abNBE8w1w2osvGjxwzuhHdbVylvOPxniTbtlBwubVA==}
     engines: {node: '>=22.18'}
     peerDependencies:
       '@modelcontextprotocol/sdk': '>=1.29.0'
@@ -5903,13 +5903,13 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@webskill/chatbot@0.31.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@lit/context@1.1.6)(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@webskill/sdk@0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(assistant-cloud@0.1.43)(immer@11.2.9)(mermaid@12.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(vite@6.4.5(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)(yaml@2.9.1))(zod@4.6.7)(zustand@5.0.16(@types/react@19.3.0)(immer@11.2.9)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
+  '@webskill/chatbot@0.32.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@lit/context@1.1.6)(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(@webskill/sdk@0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(assistant-cloud@0.1.43)(immer@11.2.9)(mermaid@12.2.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))(vite@6.4.5(@types/node@22.20.5)(jiti@2.7.0)(lightningcss@1.32.0)(tsx@4.23.15)(yaml@2.9.1))(zod@4.6.7)(zustand@5.0.16(@types/react@19.3.0)(immer@11.2.9)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))':
     dependencies:
       '@assistant-ui/core': 0.3.1(@assistant-ui/store@0.3.1(@assistant-ui/tap@0.9.7(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1))(@assistant-ui/tap@0.9.7(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(assistant-cloud@0.1.43)(react@19.3.1)(zustand@5.0.16(@types/react@19.3.0)(immer@11.2.9)(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1)))
       '@assistant-ui/react': 0.15.1(@types/react-dom@19.3.0(@types/react@19.3.0))(@types/react@19.3.0)(immer@11.2.9)(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(use-sync-external-store@1.7.0(react@19.3.1))
       '@assistant-ui/store': 0.3.1(@assistant-ui/tap@0.9.7(@types/react@19.3.0)(react@19.3.1))(@types/react@19.3.0)(react@19.3.1)
       '@assistant-ui/tap': 0.9.7(@types/react@19.3.0)(react@19.3.1)
-      '@webskill/sdk': 0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@webskill/sdk': 0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       mdast-util-from-markdown: 2.0.3
       mdast-util-gfm: 3.1.0
       micromark-extension-gfm: 3.0.0
@@ -5936,9 +5936,9 @@ snapshots:
       - use-sync-external-store
       - zustand
 
-  '@webskill/console@0.25.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react@19.3.0)(@webskill/sdk@0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(mermaid@12.2.0)(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)':
+  '@webskill/console@0.26.0(@a2ui/lit@0.10.3(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(signal-polyfill@0.2.2))(@a2ui/markdown-it@0.1.1(@a2ui/web_core@0.10.7))(@a2ui/web_core@0.10.7)(@monaco-editor/react@4.7.0(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(@openuidev/react-lang@0.2.8(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react@19.3.1)(zod@4.6.7))(@types/react@19.3.0)(@webskill/sdk@0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1))(mermaid@12.2.0)(monaco-editor@0.56.0)(react-dom@19.3.1(react@19.3.1))(react-is@19.3.1)(react@19.3.1)(redux@5.0.1)':
     dependencies:
-      '@webskill/sdk': 0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
+      '@webskill/sdk': 0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)
       fflate: 0.8.3
       react: 19.3.1
       react-dom: 19.3.1(react@19.3.1)
@@ -5956,7 +5956,7 @@ snapshots:
       - react-is
       - redux
 
-  '@webskill/sdk@0.34.2(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
+  '@webskill/sdk@0.35.0(@modelcontextprotocol/sdk@1.32.2(zod@4.6.7))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)':
     dependencies:
       '@e965/xlsx': 0.20.3
       '@kenjiuno/msgreader': 1.29.0

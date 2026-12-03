@@ -33,6 +33,7 @@ if (sdk) {
 
 const expectedVersions = ['sdk', 'chatbot', 'console'].map((name) => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.resolve(`@webskill/${name}`)), 'utf8'));
+
   return `@webskill/${name} ${manifest.version}`;
 });
 

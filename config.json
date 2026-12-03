@@ -2,8 +2,7 @@
   "agentRuntime": {
     "agentCapabilities": {
       "skillGeneration": true,
-      "generativeUi": true,
-      "delegation": true
+      "generativeUi": true
     },
     "multimodal": {
       "imageAttachments": true,
@@ -99,6 +98,17 @@
   },
   "privacy": {
     "userProfile": true
+  },
+  "siteAccess": {
+    "allowedHosts": []
+  },
+  "console": {
+    "usageCost": {
+      "enabled": true,
+      "cnyPerMillionTokens": 9,
+      "cnyPerUsd": 6.8
+    },
+    "hiddenPages": []
   },
   "appearance": {
     "theme": "dark"
