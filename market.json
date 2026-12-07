@@ -3,14 +3,6 @@
   "defaultSource": "skillhub",
   "sources": [
     {
-      "id": "skillhub",
-      "type": "skillhub",
-      "label": { "zh": "SkillHub.cn", "en": "SkillHub.cn" },
-      "enabled": true,
-      "transport": "direct",
-      "baseUrl": "https://api.skillhub.cn"
-    },
-    {
       "id": "webskill",
       "type": "custom",
       "label": { "zh": "WebSkill 市场", "en": "WebSkill Market" },
