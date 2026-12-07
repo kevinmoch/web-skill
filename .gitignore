@@ -8,6 +8,5 @@ coverage/
 .env*
 !.env.example
 /models.json
-/market.json
 package-lock.json
 yarn.lock

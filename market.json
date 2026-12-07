@@ -1,0 +1,23 @@
+{
+  "schemaVersion": 1,
+  "defaultSource": "skillhub",
+  "sources": [
+    {
+      "id": "skillhub",
+      "type": "skillhub",
+      "label": { "zh": "SkillHub.cn", "en": "SkillHub.cn" },
+      "enabled": true,
+      "transport": "direct",
+      "baseUrl": "https://api.skillhub.cn"
+    },
+    {
+      "id": "webskill",
+      "type": "custom",
+      "label": { "zh": "WebSkill 市场", "en": "WebSkill Market" },
+      "enabled": true,
+      "transport": "direct",
+      "baseUrl": "http://127.0.0.1:9100",
+      "upload": { "enabled": true }
+    }
+  ]
+}
