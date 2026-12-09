@@ -1,34 +1,13 @@
 import {
   createHttpSkillMarketFacade,
   parseMarketConfig,
-  type MarketCredentialProvider,
   type SkillMarketFacade,
   type SkillMarketSourceId,
 } from "@webskill/console";
+import { IndexedDbPublisherIdentityStore } from "@webskill/sdk/browser";
 import { WEBSKILL_MARKET_CONFIG } from "virtual:webskill-market-config";
 import { RUNTIME_CONFIG_STORAGE_KEY } from "./runtime";
 import { loadRuntimeConfigSync } from "./configDefaults";
-
-export function createMarketCredentials(): MarketCredentialProvider {
-  const replacements = new Map<string, string>();
-  return {
-    async publishToken(sourceId) {
-      // 与独立市场内网默认值一致；它不是用户秘密，也不需要逐用户申请。
-      return replacements.get(sourceId) ?? "sk-1234";
-    },
-    clear(sourceId) {
-      const zh =
-        loadRuntimeConfigSync(RUNTIME_CONFIG_STORAGE_KEY).appearance.locale ===
-        "zh";
-      const issued = window.prompt(
-        zh
-          ? `市场 ${sourceId} 的发布 token`
-          : `Publishing token for ${sourceId}`,
-      );
-      replacements.set(sourceId, issued?.trim() ?? "");
-    },
-  };
-}
 
 export function createDirectSkillMarket(): SkillMarketFacade {
   const storageKey = `${RUNTIME_CONFIG_STORAGE_KEY}.market-source`;
@@ -54,7 +33,7 @@ export function createDirectSkillMarket(): SkillMarketFacade {
     },
     remoteUrlPolicy: () =>
       loadRuntimeConfigSync(RUNTIME_CONFIG_STORAGE_KEY).sandbox.remoteUrl,
-    credentials: createMarketCredentials(),
+    identityStore: new IndexedDbPublisherIdentityStore(),
     onSourceFallback: (requested, fallback) => {
       const zh =
         loadRuntimeConfigSync(RUNTIME_CONFIG_STORAGE_KEY).appearance.locale ===

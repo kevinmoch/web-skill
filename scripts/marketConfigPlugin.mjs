@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs";
 
 const MODULE_ID = "virtual:webskill-market-config";
 const DEFAULT_CONFIG = {
-  schemaVersion: 1,
+  schemaVersion: 2,
   defaultSource: "skillhub",
   sources: [
     {
@@ -12,6 +12,7 @@ const DEFAULT_CONFIG = {
       enabled: true,
       transport: "direct",
       baseUrl: "https://api.skillhub.cn",
+      security: { profile: "governed", allowPrivateHosts: false },
     },
   ],
 };

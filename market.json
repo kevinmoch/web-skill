@@ -1,15 +1,24 @@
 {
-  "schemaVersion": 1,
+  "schemaVersion": 2,
   "defaultSource": "webskill",
   "sources": [
     {
       "id": "webskill",
       "type": "custom",
-      "label": { "zh": "WebSkill 市场", "en": "WebSkill Market" },
+      "label": {
+        "zh": "WebSkill 市场",
+        "en": "WebSkill Market"
+      },
       "enabled": true,
       "transport": "direct",
       "baseUrl": "http://127.0.0.1:9100",
-      "upload": { "enabled": true }
+      "upload": {
+        "enabled": true
+      },
+      "security": {
+        "profile": "development-loopback",
+        "allowPrivateHosts": true
+      }
     }
   ]
 }
