@@ -14,10 +14,6 @@
       "baseUrl": "http://127.0.0.1:9100",
       "upload": {
         "enabled": true
-      },
-      "security": {
-        "profile": "development-loopback",
-        "allowPrivateHosts": true
       }
     }
   ]

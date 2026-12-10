@@ -12,7 +12,6 @@ const DEFAULT_CONFIG = {
       enabled: true,
       transport: "direct",
       baseUrl: "https://api.skillhub.cn",
-      security: { profile: "governed", allowPrivateHosts: false },
     },
   ],
 };
