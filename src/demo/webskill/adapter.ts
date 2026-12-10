@@ -99,6 +99,8 @@ export function createAgileHostCapabilities(
   const adapter: ChatbotHostAdapter = {
     storage: runtime.storage,
     skillRoots: runtime.skillRoots,
+    workspaceTools: runtime.workspaceTools,
+    workspaceRoot: '/workspace/tools',
     navigation: {
       openConsole: () => deps.navigate.toConsole(),
       openConsoleTrace: (runId) => deps.navigate.toTrace(runId),

@@ -143,6 +143,7 @@ export const SkillCenterScreen: React.FC<{
                 .then((e) => ({ usage: e.usage ?? 0, quota: e.quota ?? 0 })),
             versionStoreRoot: MANAGED_ROOT,
             chatRoot: CHAT_ROOT,
+            workspaceTools: { store: runtime.workspaceTools },
             trustedKeys,
             resumeRun,
             refineUserProfile,

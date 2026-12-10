@@ -1,5 +1,6 @@
-import { OpfsProvider, isOpfsAvailable } from '@webskill/sdk/browser';
-import { createLocalStorageRuntimeConfigStore } from '@webskill/chatbot';
+import { BrowserWorkerScriptExecutor, OpfsProvider, isOpfsAvailable } from '@webskill/sdk/browser';
+import { createLocalStorageRuntimeConfigStore, sandboxExecutorDeps } from '@webskill/chatbot';
+import { FsWorkspaceToolStore, createExecutorScriptValidator } from '@webskill/sdk/agent';
 import type { RuntimeConfig, RuntimeConfigStore } from '@webskill/chatbot';
 import { CandidateStore, createCandidateSink } from '@webskill/sdk/governance';
 import type { FileSystemProvider } from '@webskill/sdk';
@@ -119,6 +120,8 @@ export interface AgileWebSkillRuntime {
   /** 字段历史（T6）：与 chatbot 的 <chatRoot>/memory 完全隔离的独立 root */
   fieldHistory: SerializingMemoryStore;
   skillRoots: string[];
+  /** 0.38.0：chatbot 与 Console 共用同一份工作空间工具存储 */
+  workspaceTools: FsWorkspaceToolStore;
 }
 
 let cached: Promise<AgileWebSkillRuntime> | undefined;
@@ -136,6 +139,18 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
   const skillCandidates = createCandidateSink({
     store: new CandidateStore({ root: MANAGED_ROOT, fs: storage })
   });
+  // 工作空间工具：Chatbot 执行与 Console 管理必须指向同一个 OPFS 根；
+  // 预检执行器每次现读配置，用户在设置里切换 TypeScript/沙箱模式后立即生效。
+  const workspaceTools = new FsWorkspaceToolStore({
+    root: '/workspace/tools',
+    fs: storage,
+    validate: async (rootDir, scriptName) => {
+      const config = await runtimeConfig.load();
+      return createExecutorScriptValidator(
+        new BrowserWorkerScriptExecutor(sandboxExecutorDeps(storage, config))
+      )(rootDir, scriptName);
+    }
+  });
 
   await ensureSkillRoots(storage);
   // 首启播种内置技能（幂等）；必须在返回前完成——chatbot 装配时会读技能目录
@@ -143,7 +158,7 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
 
   const fieldHistory = createFieldHistory(storage);
 
-  return { storage, runtimeConfig, skillCandidates, fieldHistory, skillRoots: [...SKILL_ROOTS] };
+  return { storage, runtimeConfig, skillCandidates, fieldHistory, skillRoots: [...SKILL_ROOTS], workspaceTools };
 }
 
 async function ensureSkillRoots(fs: FileSystemProvider): Promise<void> {
