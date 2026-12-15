@@ -51,7 +51,7 @@ function ChapterChip({ t, isZh, num }: { t: DocsHomeProps['t']; isZh: boolean; n
   );
 }
 
-/** 文档首页：阅读路径入口 + 版本基线 + 形态提示 + 总览图占位（M-01 后续补） */
+/** 文档首页：阅读路径入口 + 版本基线 + 形态提示 + 全书能力总览图 */
 export default function DocsHome({ t, isZh }: DocsHomeProps) {
   const paths = (t('docs.paths', { returnObjects: true }) as ReadingPath[]) ?? [];
   const versions = (t('docs.versions', { returnObjects: true }) as string[]) ?? [];

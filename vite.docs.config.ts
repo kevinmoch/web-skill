@@ -52,11 +52,15 @@ function stripGtag(): Plugin {
 
 /** 整理产物：入口改名 + demo 目录索引 + 按需拷贝 public 子目录 */
 function docsArtifact(): Plugin {
+  let outDir = OUT_DIR;
   return {
     name: 'webskill-docs-artifact',
     apply: 'build',
+    configResolved(config) {
+      outDir = config.build.outDir;
+    },
     closeBundle() {
-      const out = resolve(__dirname, OUT_DIR);
+      const out = resolve(__dirname, outDir);
       // 入口改名：docs.html → index.html，部署到域名根或子路径都能直接访问
       renameSync(resolve(out, 'docs.html'), resolve(out, 'index.html'));
       // demo 复制一份为 demo/index.html：/demo 在任何支持目录索引的静态托管下可用；
@@ -87,7 +91,7 @@ export default defineConfig((configEnv: ConfigEnv) => {
     publicDir: false as const,
     plugins: [
       ...plugins,
-      webskillConfig({ file: webskillConfigFile(true), secrets: 'bake' }),
+      webskillConfig({ file: webskillConfigFile(true), secrets: 'bake', hostSections: ['channels', 'connectors'] }),
       stripGtag(),
       docsArtifact()
     ],

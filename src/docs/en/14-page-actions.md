@@ -63,7 +63,7 @@ These three moves follow the same rules as clicking buttons: it asks each time, 
 - **Dragging along an arbitrary path is beyond it.** A drag has a start point and an end point only — no route in between, no pauses, no speed — so it can't get past slider captchas. That's deliberate design, not a defect: the assistant doesn't offer the ability to bypass human verification.
 - **Pure-CSS hover overlays can't be woken.** One kind of overlay relies on no scripts at all, only on the browser's judgment of the real pointer position — that kind it can't wake. If a try gets no reaction, it reports back honestly that "the page didn't react", instead of retrying in vain; those menus you can only open by hand.
 - **Drag-and-drop file upload is beyond it.** Files still enter the page the old way: it clicks the upload control, the system file chooser pops up, and you pick by hand.
-- **Submit-type actions never happen without your consent** (covered in detail below); between pages it only goes back to the previous page — it won't type a new URL for you.
+- **Submit-type actions never happen without your consent** (covered in detail below). Opening or navigating to a URL is a separate tab-navigation capability with different web and extension boundaries; see [Working Across Tabs](#/docs/tabs).
 
 ## When a click does nothing, it says so
 
@@ -75,6 +75,18 @@ When a click changes nothing on the page, it reports back honestly that "the pag
 ## It notices when the address changes
 
 Some sites change pages without reloading the document (the usual SPA routing). If the address changes within an action's wait window, the result reports that a navigation happened and returns the new address; the next page read sees it too. It doesn't need a full page reload to know which page it is on.
+
+## It does not reuse an old target after the page changes
+
+The current version can re-resolve a control after a page rerenders, but it checks scope, visibility, availability, and the active dialog again before acting. If a control's accessibility role, name, or host-declared semantics change, the old target explicitly expires. The assistant must read the page again instead of continuing with that stale target.
+
+An action result can include a short **change digest** describing text, options, or state that actually changed. The digest contains only task-relevant facts, never a whole page or password values. No-change, failed, and intentionally empty actions do not receive a fabricated digest.
+
+![A real page-change digest in an action result](/docs-assets/page-actions/en/S-actions-12-change-digest.png)
+
+The digest helps the assistant choose its next step and lets you verify the actual change in the run inspector.
+
+File upload keeps another boundary: the model cannot supply a local path, file URL, or base64 bytes. The file always comes from the real selection flow in your system; when the extension side panel and page are separate contexts, the extension transfers the file you selected after permission is granted.
 
 ## What it asks you about first
 
@@ -111,7 +123,7 @@ After you click **Allow**, the page change is immediately visible. Sample run ou
 
 It only acts if you allow; allow-and-remember stops future asks and can be revoked in the Console; deny and it doesn't act.
 
-Clicking **Deny** doesn't ruin the whole run: only that one action doesn't happen (the tool call shows **Failed** with a reason attached), the page doesn't change, and the assistant carries on. The denial is also recorded in the Console's audit log (see [Governance and Review](#/docs/console-governance)).
+Clicking **Deny** doesn't ruin the whole run: only that one action doesn't happen (the tool call shows a neutral **Denied** state with a reason rather than a red skill failure), the page doesn't change, and the assistant carries on. The denial is also recorded in the Console's audit log (see [Governance and Review](#/docs/console-governance)).
 
 ![The conversation after a denied authorization: the assistant explains the action wasn't performed, and the task continues](/docs-assets/page-actions/en/S-actions-04-declined.png)
 
@@ -169,7 +181,7 @@ When the assistant operates on a page where you're logged in, the system sees it
 | Pages it can operate on | Only the one page the assistant is on | Any web page you've opened and handed to it |
 | Confirm, remember, revoke | The same set of rules | The same set of rules |
 
-The extension version can operate on more pages, with the constraints unchanged: the same authorization requirements, password fields still never remembered, and it can only touch tabs inside the workset — tabs you opened yourself it can't see (see [Working Across Tabs](#/docs/tabs)).
+The extension can operate on more pages, with the same page-action authorization and the same rule that password fields are never remembered. The current version can list and use your existing tabs, with navigation and closing audited separately; protected pages, action scope, and permissions still apply (see [Working Across Tabs](#/docs/tabs)).
 
 ## When something goes wrong
 

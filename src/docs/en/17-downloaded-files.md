@@ -103,6 +103,12 @@ In one situation, yes: when it clicked a button on the page itself and that trig
 
 In other words, it is not watching your download folder. And files are read-only to it: no renaming, no deleting, no writing into them.
 
+## This is not the same as a local workspace
+
+Downloaded-file reading is **read-only**: it lists browser download records and reads their files without accepting an arbitrary local path from the model. Reading one file does not grant permission to modify the whole downloads folder.
+
+A local workspace is a folder you explicitly select, with separate controls for reading, creating, and safely overwriting files, plus conflict detection and pre-overwrite backups. Its authorization, audit, and reauthorization are independent from downloads. For persistent work in one folder across sessions, see [Local Workspaces](#/docs/local-workspaces).
+
 ## Web version vs. extension version
 
 Everything in this chapter is extension-only. The web version can't read your download folder; to show the assistant a local file, your only option is uploading it by hand — and both paths handle exactly the same formats.

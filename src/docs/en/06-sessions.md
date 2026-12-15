@@ -50,7 +50,7 @@ The most recently active sessions sit at the top of the list; click one to switc
 
 Search filters by title; the regular group and the "Archived" group are filtered together.
 
-The Console's "Sessions & Memory" page can also browse all sessions (archived ones included), but it's read-only there — renaming, archiving, and deleting can only be done in the session list here. See [Run History](#/docs/console-runs).
+The Console's "Sessions & Memory" page can also browse all sessions, including archived ones, and provides interrupted-record handling and session-scratch cleanup. Everyday rename, archive, and delete actions remain in the chat session list. See [Run History](#/docs/console-runs) and [Workspace Tools and Session Scratch](#/docs/workspace-tools).
 
 ## Rename, archive, delete
 
@@ -75,6 +75,16 @@ The confirmation dialog spells out "The conversation and its run history are rem
 Run history is the archive left behind by the set of actions (the run flow) behind each of its answers — see [Seeing What the Assistant Is Doing](#/docs/transparency). Also, when you delete the session you're currently looking at, the interface automatically switches to another session or the empty list — it won't leave you sitting on a conversation that no longer exists.
 
 > **Note**: Deleting a **message** has an undo window of a few seconds (see [Asking, Answering, and Interrupting](#/docs/chat-basics)); deleting a **session** doesn't. Once confirmed, the conversation and its run history are gone for good — a refresh won't bring them back. When in doubt, archive instead of delete.
+
+## Where reopening the panel takes you
+
+Reopening the web drawer or extension side panel now opens a **new chat** instead of automatically selecting the oldest or most recent historical conversation. If the newest session is already an unused blank chat, the assistant reuses it rather than creating another empty entry. To continue earlier work, select that session in the list.
+
+## Channels and scheduled tasks can create sessions too
+
+- Incoming messages from WeChat, WeLink, and other channels create their own sessions. Each platform contact keeps its own context, and different contacts do not share one. For connection and queue states, see [Channels](#/docs/channels).
+- A scheduled task can write its result into a new session or an existing one you choose. In-app unread markers and execution history lead back to that result; see [Scheduled Tasks and Automation](#/docs/schedules).
+- Deleting a channel-bound session also removes its binding. A later message from that platform creates a fresh session instead of writing into the deleted one.
 
 ## Will closing the page lose them?
 

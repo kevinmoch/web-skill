@@ -54,7 +54,7 @@ Every page read also carries the **current document's address** — the full URL
 
 - The address follows the page: after an in-site click or an SPA route change, the next read sees the new address; a document navigation likewise returns the new one.
 - When no address is available (`about:blank`, say), the field is absent rather than an empty string.
-- The address is **read out**, not a destination the assistant can navigate to; the existing page-action boundaries are unchanged.
+- The address is **read out** as information. The current extension can also open or navigate to an absolute URL you provide, but that requires the separate tab-navigation tools and audit trail; reading an address does not itself grant navigation permission. See [Working Across Tabs](#/docs/tabs).
 
 ## Documents and screenshots on the page
 
@@ -127,7 +127,9 @@ Captured, omitted, and failed are counted separately, not merged into one number
 
 Turn the switch back off and text is still read while not a single image is sent. Note that each message has count and size limits for images, and the current model has to accept images — the badge must show "Images", otherwise it can't make sense of images even with the switch on. See [Choosing a Model](#/docs/models).
 
-When the current model can't see images, there's one fallback: images it runs into while reading documents (Word, PDF, and the like) can, with your consent, be handed to a connection that can see images, which describes them first before they're used further. A card pops up before the hand-off, stating how many images and to which connection they'd go; refuse and nothing is sent — it treats this turn as if it hadn't seen the images and carries on as usual. Reading the page itself never triggers this hand-off — having it look at a page doesn't mean one more recognition request sent elsewhere each time.
+When the current model can't see images, there's one fallback: images it runs into while reading documents (Word, PDF, and the like) can, with your consent, be handed to a connection that can see images, which describes them first before they're used further. **Explicitly asking it to describe images on the page** uses this same vision-delegation path. A card pops up before the hand-off, stating how many images and to which connection they'd go; refuse and nothing is sent — it treats this turn as if it hadn't seen the images and carries on as usual.
+
+An ordinary page read still does not capture images or trigger delegation. Image description uses page perception, not the authorization path for putting an image into a generated document; actual document-image insertion keeps its separate consent.
 
 ## It asks before fetching images from other sites
 

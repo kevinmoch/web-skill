@@ -1,6 +1,6 @@
 # A Tour of the Console
 
-The Console is where you manage skills, review run history, and adjust settings. This chapter answers three questions: how to open it, how its 25 pages are laid out, and how to find the page you want fast. Every screen in this chapter can be compared against the real thing by opening the Console in the [Demo](/demo).
+The Console is where you manage skills, review run history, and adjust settings. This chapter answers three questions: how to open it, how its 31 component pages are laid out, and how to find the page you want fast. Web capabilities can be compared in the [Demo](/demo); extension-specific pages use the real reference extension.
 
 ## What you can do
 
@@ -14,12 +14,15 @@ The Console is where you manage skills, review run history, and adjust settings.
 Day-to-day chatting never touches the Console — asking questions and putting the assistant to work all happen in the chat panel. Come here for things like these:
 
 - Installed a new skill, want to edit one, or want to package your own skill for someone else → [Skill Management](#/docs/console-skills)
+- Search, install, or publish skills and manage a publisher identity → [Skill Market and Publishing](#/docs/skill-market)
+- Inspect or reuse assistant-created tools and clean session scratch files → [Workspace Tools and Session Scratch](#/docs/workspace-tools)
 - An answer failed or felt off, and you want to find out what happened in that run → [Run History](#/docs/console-runs)
+- Create a scheduled task or authorize a local folder → [Scheduled Tasks and Automation](#/docs/schedules) and [Local Workspaces](#/docs/local-workspaces)
 - A candidate skill is waiting for your review, or you want to trace who changed what and when → [Governance and Review](#/docs/console-governance)
-- Switching models, connecting external tool services, or seeing which tools and temporary skills the current page provides → [Connections](#/docs/console-connections); revoking remembered authorizations also lives on the **Page Skills** page in this group
-- Adjusting the assistant's behavior limits, permissions, appearance, and privacy → [Settings](#/docs/console-settings)
+- Switch models, connect external tools, or configure messaging platforms and connectors → [Connections](#/docs/console-connections), [Channels](#/docs/channels), and [Connectors](#/docs/connectors)
+- Adjust the assistant's behavior limits, permissions, appearance, and privacy → [Settings](#/docs/console-settings)
 
-These five kinds of tasks correspond to the five chapters of this part; this chapter only walks you to the door.
+The following 12 chapters cover this work in detail; this chapter builds the map.
 
 ## How to open it
 
@@ -38,22 +41,22 @@ Two more shortcuts live inside the conversation: **View trace** on a message's a
 
 ## What the six groups manage
 
-The left sidebar is the Console's entire table of contents: six top-level groups; open a group to see its pages — 25 in total. The order here matches exactly what you see in the interface.
+The left sidebar contains six top-level groups and 31 component pages in the full Console. The order matches the current `CONSOLE_NAV`; your system can reduce visible pages according to connected capabilities and deployment policy.
 
 ![Console overview: the six groups top to bottom in the left sidebar, page content on the right](/docs-assets/console-tour/en/S-console-tour-01-shell.png)
 
 The six groups in the sidebar correspond one-to-one with the table below.
 
-| Group       | What it manages                                                                                                                            | Pages | Details                                            |
-| ----------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ----- | -------------------------------------------------- |
-| Overview    | Workspace health: run metrics, things needing attention, recent runs                                                                       | 1     | This chapter                                       |
-| Skills      | What's installed, editing skills, install & export, checking whether skill files were tampered with                                        | 4     | [Skill Management](#/docs/console-skills)          |
-| Runs        | Records and details of every run, sessions, and what the assistant remembers                                                               | 3     | [Run History](#/docs/console-runs)                 |
-| Governance  | Review before new skills enter the library, an unchangeable ledger of changes, version rollback, stability verification, usage statistics  | 5     | [Governance and Review](#/docs/console-governance) |
-| Connections | Which model to use, external tool services, tools and temporary skills offered by the current page                                         | 4     | [Connections](#/docs/console-connections)          |
-| Settings    | How long the assistant may run, what skill scripts may do, how generated interfaces look, quick prompts, trust, privacy, appearance, about | 8     | [Settings](#/docs/console-settings)                |
+| Group | What it manages | Pages | Details |
+| --- | --- | ---: | --- |
+| Overview | Workspace health, attention items, and recent runs | 1 | This chapter |
+| Skills | Library, editor, market, transfer, workspace tools, and integrity | 6 | [Skill Management](#/docs/console-skills), [Skill Market](#/docs/skill-market), [Workspace Tools](#/docs/workspace-tools) |
+| Runs | Activity, inspector, sessions, scheduled tasks, and local workspaces | 5 | [Run History](#/docs/console-runs), [Scheduled Tasks](#/docs/schedules), [Local Workspaces](#/docs/local-workspaces) |
+| Governance | Review, audit, versions, evaluation, and insights | 5 | [Governance and Review](#/docs/console-governance) |
+| Connections | Models, channels, connectors, MCP, WebMCP, and page skills | 6 | [Connections](#/docs/console-connections), [Channels](#/docs/channels), [Connectors](#/docs/connectors) |
+| Settings | Runtime, sandbox, generative UI, prompts, trust, privacy, appearance, and about | 8 | [Settings](#/docs/console-settings) |
 
-![M-19 A map of the Console: six groups and all 25 pages](/docs-assets/console-tour/en/M-19.svg)
+![M-19 A map of the Console: six groups and all 31 component pages](/docs-assets/console-tour/en/M-19.svg)
 
 When you can't find a page, check this map first: every node is a page in the sidebar, and the names on the nodes match the interface.
 
@@ -95,7 +98,7 @@ The command palette does exactly one thing: get you to that page. What you do on
 
 ## Web version vs. extension version
 
-The Console itself — the six groups, the 25 pages, the command palette — is the same in both forms. What differs is where it opens:
+The Console shares the same components, grouping model, and command palette across forms. The differences are the entry point, connected capabilities, and visible pages. The reference extension can expose channels, connectors, scheduled tasks, and local workspaces; a web system decides which of these pages it provides:
 
 |                              | Web version                                                                                                                                        | Extension version                                                                                                                             |
 | ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |

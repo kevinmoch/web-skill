@@ -1,6 +1,6 @@
 # Skill Management
 
-A skill is a packaged bundle of "instructions for doing something + scripts"; once installed, the assistant knows how to do that thing. Everything after installation belongs to this chapter: where it came from, whether it's been used lately, editing its content, and whether its files have been touched. The four pages in the Console's "Skills" group map to exactly these four concerns.
+A skill is a packaged bundle of "instructions for doing something + scripts"; once installed, the assistant knows how to do that thing. Everything after installation belongs to this chapter: where it came from, whether it's been used lately, editing its content, and whether its files have been touched. This chapter covers Library, Editor, Install & Export, and Integrity & Manifest; the Skills group also has separate chapters for the [Skill Market](#/docs/skill-market) and [Workspace Tools](#/docs/workspace-tools).
 
 ## What you can do
 
@@ -106,6 +106,13 @@ When to come here: a skill suddenly misbehaves, or you recently installed one fr
 
 - Edits you make in the Editor don't count as anomalies — saving updates the records in step, and re-verification still passes across the board. Only touching files outside the Editor gets reported as "Modified".
 - A skill that fails verification is quarantined: it won't be matched or executed, and this page shows "Quarantined" with the reason and the time.
+
+## Connections to the market, workspace, and version management
+
+- The Library row menu provides **Upload to market** before **Export**. If the selected market has no publisher identity, guidance appears first; confirming takes you to its My publications view and focuses the alias field. See [Skill Market and Publishing](#/docs/skill-market).
+- The Editor's file panel offers per-file download and a preview button for Markdown documents. Both SKILL.md and the skill overview contract area support GFM tables. The right panel can be resized, while binary files remain read-only.
+- Install and import checks detect Python, Shell, and other scripts that browsers cannot execute directly. With your consent, they can produce a browser JS conversion while preserving the original version. See [Governance and Review](#/docs/console-governance) for switching versions and exporting the original archive.
+- Workspace tools are a separate lightweight asset class rather than entries mixed into this chapter's skill library. Their source, previous versions, and recycle bin are covered in [Workspace Tools and Session Scratch](#/docs/workspace-tools).
 
 ## Web version vs. extension version
 

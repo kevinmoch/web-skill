@@ -46,7 +46,7 @@ Bigger capability, same constraints — these three hold at all times:
 
 - **Password field values are never read**, and never remembered either.
 - Operations with side effects (clicking, submitting, uploading) always pop up an **authorization card** first, stating what it's about to do; it acts only after you click allow. Authorizations you've asked it to remember can be revoked in the Console anytime.
-- When it works across tabs, it can't touch tabs you opened yourself, and it won't hijack your screen — when a round of work finishes, the focus is back on the page you were on.
+- When working across tabs, it can list and use pages you already opened. **Reading in the background** and **bringing a page to your screen** are different actions, and navigation, activation, and closing leave an audit trail.
 
 ## Where the capabilities differ
 
@@ -54,7 +54,7 @@ Bigger capability, same constraints — these three hold at all times:
 | ----------------------------------- | -------------------------------------------------- | -------------------------------------------------------------------------- |
 | Read the current page               | Only the site the assistant is on                  | Any web page you have open                                                 |
 | Act on pages                        | Only the site the assistant is on                  | Any web page you have open                                                 |
-| Working across tabs                 | No                                                 | Yes                                                                        |
+| Working across tabs                 | Limited to the current page and managed windows     | Yes, across the browser                                                   |
 | Working through a list item by item | Possible within one site, via navigate-and-go-back | Across tabs and across sites, no action needed from you midway             |
 | Downloading files                   | Regular browser download                           | Can confirm the download actually happened; the authorization is revocable |
 | Opening the Console                 | The in-site Console                                | The browser extension's options page                                       |

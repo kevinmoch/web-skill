@@ -16,7 +16,7 @@ export interface DocPart {
 }
 
 export interface DocChapter {
-  /** 1..35，全局连续编号，也是文件名前缀 */
+  /** 1..42，全局连续编号，也是文件名前缀 */
   num: number;
   /** 路由与锚点用标识 */
   slug: string;
@@ -44,123 +44,46 @@ export const DOC_CHAPTERS: DocChapter[] = [
   { num: 4, slug: 'chat-tour', zh: '对话界面导览', en: 'A Tour of the Chat Interface', part: 'chat' },
   { num: 5, slug: 'chat-basics', zh: '提问、回答与打断', en: 'Asking, Answering, and Interrupting', part: 'chat' },
   { num: 6, slug: 'sessions', zh: '管理会话', en: 'Managing Sessions', part: 'chat' },
-  {
-    num: 7,
-    slug: 'skills-usage',
-    zh: '技能：让助手会干专业活',
-    en: 'Skills: Giving the Assistant Expertise',
-    part: 'chat'
-  },
+  { num: 7, slug: 'skills-usage', zh: '技能：让助手会干专业活', en: 'Skills: Giving the Assistant Expertise', part: 'chat' },
   { num: 8, slug: 'interactions', zh: '助手向你要东西：六种交互卡', en: 'Six Interaction Cards', part: 'chat' },
   { num: 9, slug: 'generative-ui', zh: '会画画的回答：生成式界面', en: 'Generative UI Responses', part: 'chat' },
-  {
-    num: 10,
-    slug: 'attachments',
-    zh: '附件、图片、语音与拍照',
-    en: 'Attachments, Images, Voice, and Camera',
-    part: 'chat'
-  },
+  { num: 10, slug: 'attachments', zh: '附件、图片、语音与拍照', en: 'Attachments, Images, Voice, and Camera', part: 'chat' },
   { num: 11, slug: 'transparency', zh: '看懂助手在做什么', en: 'Seeing What the Assistant Is Doing', part: 'chat' },
   { num: 12, slug: 'models', zh: '选择模型', en: 'Choosing a Model', part: 'chat' },
   // 第三部分 · 页面能力
   { num: 13, slug: 'page-perception', zh: '让助手读当前页面', en: 'Letting the Assistant Read the Page', part: 'page' },
   { num: 14, slug: 'page-actions', zh: '让助手操作页面', en: 'Letting the Assistant Act on the Page', part: 'page' },
   { num: 15, slug: 'tabs', zh: '跨标签页工作', en: 'Working Across Tabs', part: 'page' },
-  {
-    num: 16,
-    slug: 'artifacts',
-    zh: '产物：大屏、公文、幻灯片与打印',
-    en: 'Artifacts: Dashboards, Documents, Slides, and Printing',
-    part: 'page'
-  },
-  {
-    num: 17,
-    slug: 'downloaded-files',
-    zh: '让它看你刚下载的那个文件（仅扩展版）',
-    en: 'Let It Read the File You Just Downloaded (Extension Only)',
-    part: 'page'
-  },
-  {
-    num: 18,
-    slug: 'dwg-viewer',
-    zh: '看 DWG 图纸：查看、量测与对比',
-    en: 'DWG Drawings: View, Measure, and Compare',
-    part: 'page'
-  },
+  { num: 16, slug: 'artifacts', zh: '产物：大屏、公文、幻灯片与打印', en: 'Artifacts: Dashboards, Documents, Slides, and Printing', part: 'page' },
+  { num: 17, slug: 'downloaded-files', zh: '让它看你刚下载的那个文件（仅扩展版）', en: 'Let It Read the File You Just Downloaded (Extension Only)', part: 'page' },
+  { num: 18, slug: 'dwg-viewer', zh: '看 DWG 图纸：查看、量测与对比', en: 'DWG Drawings: View, Measure, and Compare', part: 'page' },
   // 第四部分 · 控制台
   { num: 19, slug: 'console-tour', zh: '控制台导览', en: 'A Tour of the Console', part: 'console' },
   { num: 20, slug: 'console-skills', zh: '技能管理', en: 'Skill Management', part: 'console' },
-  { num: 21, slug: 'console-runs', zh: '运行记录', en: 'Run History', part: 'console' },
-  { num: 22, slug: 'console-governance', zh: '治理与复核', en: 'Governance and Review', part: 'console' },
-  { num: 23, slug: 'console-connections', zh: '连接', en: 'Connections', part: 'console' },
-  { num: 24, slug: 'console-settings', zh: '设置', en: 'Settings', part: 'console' },
+  { num: 21, slug: 'skill-market', zh: '技能市场与发布', en: 'Skill Market and Publishing', part: 'console' },
+  { num: 22, slug: 'workspace-tools', zh: '工作空间工具与会话临时文件', en: 'Workspace Tools and Session Scratch', part: 'console' },
+  { num: 23, slug: 'console-runs', zh: '运行记录', en: 'Run History', part: 'console' },
+  { num: 24, slug: 'schedules', zh: '定时任务与自动化', en: 'Scheduled Tasks and Automation', part: 'console' },
+  { num: 25, slug: 'local-workspaces', zh: '本地工作区：授权与文件读写', en: 'Local Workspaces: Access and File Operations', part: 'console' },
+  { num: 26, slug: 'console-governance', zh: '治理与复核', en: 'Governance and Review', part: 'console' },
+  { num: 27, slug: 'console-connections', zh: '连接', en: 'Connections', part: 'console' },
+  { num: 28, slug: 'channels', zh: '消息通道：从聊天平台发起任务', en: 'Channels: Working from Messaging Platforms', part: 'console' },
+  { num: 29, slug: 'connectors', zh: '连接器：接入外部服务', en: 'Connectors: Connecting External Services', part: 'console' },
+  { num: 30, slug: 'console-settings', zh: '设置', en: 'Settings', part: 'console' },
   // 第五部分 · 场景实战
-  {
-    num: 25,
-    slug: 'case-report',
-    zh: '生成一份敏捷运营报告',
-    en: 'Case: Generating an Agile Operations Report',
-    part: 'cases'
-  },
-  {
-    num: 26,
-    slug: 'case-summarize',
-    zh: '让助手总结我正在看的页面',
-    en: 'Case: Summarizing the Page You Are Viewing',
-    part: 'cases'
-  },
-  {
-    num: 27,
-    slug: 'case-bulletin',
-    zh: '出一份可打印的质量通报',
-    en: 'Case: Producing a Printable Quality Bulletin',
-    part: 'cases'
-  },
-  {
-    num: 28,
-    slug: 'case-slides',
-    zh: '做一套幻灯片并放映',
-    en: 'Case: Building and Presenting a Slide Deck',
-    part: 'cases'
-  },
-  {
-    num: 29,
-    slug: 'case-fill-form',
-    zh: '说一句话，它替你把表填好',
-    en: 'Case: Filling Out a Form with One Sentence',
-    part: 'cases'
-  },
-  {
-    num: 30,
-    slug: 'case-import-file',
-    zh: '把一份文档里的内容录进系统',
-    en: 'Case: Importing a Document into the System',
-    part: 'cases'
-  },
-  {
-    num: 31,
-    slug: 'case-skill-lifecycle',
-    zh: '把这次做过的事变成一个技能',
-    en: 'Case: Turning What You Just Did into a Skill',
-    part: 'cases'
-  },
-  {
-    num: 32,
-    slug: 'case-template',
-    zh: '用你现成的模板出文件',
-    en: 'Case: Producing Files from Your Own Template',
-    part: 'cases'
-  },
+  { num: 31, slug: 'case-report', zh: '生成一份敏捷运营报告', en: 'Case: Generating an Agile Operations Report', part: 'cases' },
+  { num: 32, slug: 'case-summarize', zh: '让助手总结我正在看的页面', en: 'Case: Summarizing the Page You Are Viewing', part: 'cases' },
+  { num: 33, slug: 'case-bulletin', zh: '出一份可打印的质量通报', en: 'Case: Producing a Printable Quality Bulletin', part: 'cases' },
+  { num: 34, slug: 'case-slides', zh: '做一套幻灯片并放映', en: 'Case: Building and Presenting a Slide Deck', part: 'cases' },
+  { num: 35, slug: 'case-fill-form', zh: '说一句话，它替你把表填好', en: 'Case: Filling Out a Form with One Sentence', part: 'cases' },
+  { num: 36, slug: 'case-import-file', zh: '把一份文档里的内容录进系统', en: 'Case: Importing a Document into the System', part: 'cases' },
+  { num: 37, slug: 'case-skill-lifecycle', zh: '把这次做过的事变成一个技能', en: 'Case: Turning What You Just Did into a Skill', part: 'cases' },
+  { num: 38, slug: 'case-template', zh: '用你现成的模板出文件', en: 'Case: Producing Files from Your Own Template', part: 'cases' },
+  { num: 39, slug: 'case-large-table', zh: '让助手分析一张大表', en: 'Case: Analyzing a Large Workbook', part: 'cases' },
   // 第六部分 · 参考
-  {
-    num: 33,
-    slug: 'comparison',
-    zh: '能力对照表：网页版 vs 扩展版',
-    en: 'Capability Comparison: Web vs Extension',
-    part: 'reference'
-  },
-  { num: 34, slug: 'faq', zh: '常见问题与排错', en: 'FAQ and Troubleshooting', part: 'reference' },
-  { num: 35, slug: 'privacy', zh: '隐私与数据去向', en: 'Privacy and Where Your Data Goes', part: 'reference' }
+  { num: 40, slug: 'comparison', zh: '能力对照表：网页版 vs 扩展版', en: 'Capability Comparison: Web vs Extension', part: 'reference' },
+  { num: 41, slug: 'faq', zh: '常见问题与排错', en: 'FAQ and Troubleshooting', part: 'reference' },
+  { num: 42, slug: 'privacy', zh: '隐私与数据去向', en: 'Privacy and Where Your Data Goes', part: 'reference' }
 ];
 
 // ---------------------------------------------------------------------------
@@ -202,7 +125,7 @@ const enBySlug = indexBySlug(enFiles);
 /**
  * 构建期校验（模块顶层执行一次）。
  *
- * 分批写作期间 30 章不会一次齐，所以缺失只 console.warn、不抛错：
+ * 分批写作期间章节不会一次齐，所以缺失只 console.warn、不抛错：
  * 侧栏会把缺文件的章节渲染为「撰写中」不可点态，深链则落到撰写中占位页。
  * 校验内容：
  * 1. zh/ 与 en/ 文件名一一对应（规范硬约束，缺一即提示）；

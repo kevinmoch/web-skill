@@ -1,5 +1,6 @@
 import { createRequire } from 'node:module';
 import { existsSync, readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 
 const require = createRequire(import.meta.url);
 const sdk = process.env.WEBSKILL_SRC;
@@ -33,9 +34,12 @@ if (sdk) {
 
 const expectedVersions = ['sdk', 'chatbot', 'console'].map((name) => {
   const manifest = JSON.parse(readFileSync(new URL('../package.json', import.meta.resolve(`@webskill/${name}`)), 'utf8'));
-
   return `@webskill/${name} ${manifest.version}`;
 });
+// Polyfill 不是站点运行依赖；文档版本基线从 SDK 工作区读取，可用 WEBSKILL_SRC 覆盖。
+const sdkRoot = sdk ?? fileURLToPath(new URL('../../web-skill-sdk', import.meta.url));
+const polyfill = JSON.parse(readFileSync(`${sdkRoot}/packages/polyfill/package.json`, 'utf8'));
+expectedVersions.push(`@webskill/polyfill ${polyfill.version}`);
 
 function findVersions(value) {
   if (value === null || typeof value !== 'object') return undefined;

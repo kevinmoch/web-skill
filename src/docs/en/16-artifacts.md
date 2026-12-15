@@ -110,6 +110,12 @@ Documents come laid out for A4. To save as a PDF, choose "Save as PDF" in the pr
 
 In the print preview each page is one sheet, and the layout and background match what you see on screen.
 
+## Large-table export and current chart/slide behavior
+
+- Large-table **previews** can remain bounded while exports contain the full result. One task can produce multiple data sheets and an explanation sheet. Do not interpret a 50/500-row preview as the export total. See [Case: Analyzing a Large Workbook](#/docs/case-large-table).
+- Charts support bar/line combinations, dual axes, and other declarative settings, with canvas text following the container's theme. Exports and on-screen charts use the same data; unsupported graphics or settings degrade honestly rather than claiming every ECharts feature is executable.
+- Authored slide decks use a light theme by default and a dark theme only when explicitly requested. Typography and length guards reject content that would overflow or overlap instead of exporting an unreadable deck.
+
 ## Web version vs. extension version
 
 The four destinations are the same in both: view in the conversation, open a window after confirming, download, print — the confirmation card before window-opening is always there, and both have the buttons that save slides and documents as editable PPTX / DOCX. There are two differences. One is how much data an artifact can hold: web-version artifacts only draw data from the system you're currently in; the extension version can read your other open tabs before producing, so artifacts that aggregate across sites can only be made there (see [Working Across Tabs (Extension Only)](#/docs/tabs)). The other is that when exported Word, PowerPoint, and Excel files carry images, on the web version linked images from other websites keep only their links and can't enter the file, while the extension version is not subject to this limit (the export section above has the full story).

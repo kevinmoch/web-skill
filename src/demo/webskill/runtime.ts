@@ -125,9 +125,9 @@ export interface AgileWebSkillRuntime {
   skillRoots: string[];
   /** 0.38.0：chatbot 与 Console 共用同一份工作空间工具存储 */
   workspaceTools: FsWorkspaceToolStore;
-  /** 0.40.0：定时任务运行时（浏览器跨标签页领导者锁）与 Console 管理端口 */
+  /** 0.40.0：定时任务运行时与 Console 管理端口 */
   webScheduler: WebSchedulerHandle;
-  /** 0.40.0：本地工作区运行时与 Console 管理端口（同源 IndexedDB/BroadcastChannel） */
+  /** 0.40.0：本地工作区运行时与 Console 管理端口 */
   localWorkspaces: ReturnType<typeof createBrowserLocalWorkspacePorts>;
   /** 0.40.0：第三方连接器运行时与控制端口 */
   connectorHost: ReturnType<typeof createBrowserConnectorHost>;

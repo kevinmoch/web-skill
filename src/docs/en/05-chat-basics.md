@@ -49,6 +49,14 @@ When one can't be rendered — the diagram source itself is invalid, for example
 
 Diagram source renders into a graphic; when rendering fails it falls back to the raw code. Sample run output — your actual output will differ.
 
+## Every message has a timestamp
+
+Your messages and the assistant's answers show a **full date and time** at the bottom. This makes it clear when a response was sent and on which day an older conversation happened. The timestamp is when the message was recorded, not the model's generation duration; for run timing, see [Seeing What the Assistant Is Doing](#/docs/transparency) and the run inspector.
+
+![Full dates and times beneath user and assistant messages](/docs-assets/chat-basics/en/S-chat-basics-09-timestamps.png)
+
+Message timestamps make the order of cross-day and long-running work easier to trace.
+
 ## Stopping it midway
 
 1. While the answer is generating, click **Stop** (the same button that was **Send** a moment ago).

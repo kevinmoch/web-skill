@@ -140,6 +140,9 @@ if (SDK && !existsSync(SDK)) {
 /** @webskill/sdk 子路径 → SDK 仓库内部包目录名（与 SDK 仓 scripts/sdkAliases.mjs 单一事实源一致） */
 const SUBPATHS: Record<string, string> = {
   browser: "browser",
+  channel: "channel",
+  connector: "connector",
+  schedule: "schedule",
   mcp: "mcp",
   ui: "ui",
   "ui-react": "ui-react",
@@ -152,6 +155,9 @@ const INTERNAL = [
   "core",
   "runtime",
   "browser",
+  "channel",
+  "connector",
+  "schedule",
   "ui",
   "ui-react",
   "ui-kit",
@@ -218,7 +224,15 @@ function webskillAlias() {
   alias.push({ find: "@webskill/chatbot", replacement: pkg("chatbot") });
   alias.push({ find: "@webskill/console", replacement: pkg("console") });
 
-  // ui-kit 的 charts 子路径（chatbot/console 源码会 import）
+  // ui-kit 的子路径（chatbot/console 源码会 import）
+  alias.push({
+    find: "@webskill/ui-kit/runtime-config",
+    replacement: resolve(
+      SDK,
+      "packages/ui-kit",
+      LINK_DIST ? "dist/runtime-config/index.js" : "src/runtime-config/index.ts",
+    ),
+  });
   alias.push({
     find: "@webskill/ui-kit/charts",
     replacement: resolve(

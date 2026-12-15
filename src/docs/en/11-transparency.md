@@ -126,9 +126,9 @@ When a run ends early, the interface gives a one-line reason. Handle it accordin
 | --- | --- |
 | Run cancelled by you | You clicked Stop yourself. Nothing to handle; if you want to continue, send it again. |
 | Run stopped after reaching the turn limit | A "turn" is one round of the assistant thinking plus acting; the default limit is 1000 turns. Hitting it means the task is too complex: break it into steps and say them separately. The limit can be raised in Settings; the error card for hitting the limit has a button that jumps straight to that settings page. |
-| Run stopped after reaching the time limit | The default limit is 3600 seconds (1 hour). Same approach: break the task down first, and adjust the setting if that's not enough. |
+| Run stopped after reaching the time limit | A regular run currently defaults to 12600 seconds (3.5 hours). Break the task down first, then adjust the setting if needed. Scheduled tasks use a separate 5-minute / 20-turn execution budget instead. |
 | Run stopped because the model request failed | Usually a network or model-configuration problem. Check your network; if you've configured a model yourself, check the configuration following [Choosing a Model](#/docs/models). |
-| Run stopped because the form was not submitted in time | There's a time limit on how long the assistant's card waits for you (5 minutes by default); past that, the run ends. Answer cards promptly when you see them; if you missed one, send again. |
+| Run stopped because the form was not submitted in time | There's a time limit on how long the assistant's card waits for you (currently 1800 seconds, or 30 minutes, by default for regular runs); past that, the run ends. Answer cards promptly when you see them; if you missed one, send again. |
 | Run stopped because a lifecycle hook failed | You didn't do anything wrong — an internal check in the system errored. Contact the people who provide this system. |
 | Run stopped after too many calls to unknown tools | It kept trying to use a tool that doesn't exist — usually the current skill doesn't match this page. Rephrase and retry; if that doesn't work, confirm the skill you want is enabled. |
 | Run did not finish | A catch-all message, cause unknown. Retry first; if it keeps happening, copy the Run ID and look it up in [Run History](#/docs/console-runs). |

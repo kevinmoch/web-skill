@@ -12,14 +12,14 @@ Besides typing, you can attach files and images to a message and send them toget
 
 Click **Attach a file** below the input field to pick files, or drag files straight into the input area. An attached file shows as a small chip with its name, size, and a type label. There are four type labels, each accepting these formats:
 
-| Type label | You can send                       |
-| ---------- | ---------------------------------- |
-| Image      | png, jpeg, webp, gif               |
-| Text       | txt, md, csv, json, log, yaml, yml |
-| File       | pdf                                |
-| Doc text   | docx, xlsx, pptx                   |
+| Type label | You can send |
+| --- | --- |
+| Image | png, jpeg, webp, gif |
+| Text | txt, md, csv, json, log, yaml, yml |
+| File | pdf |
+| Doc text | docx, xlsx, xls, pptx, msg |
 
-**Word (docx), Excel (xlsx), and PowerPoint (pptx) can all be sent directly** — they fall under the "Doc text" kind. Formats not in the table (like zip) can't be sent.
+**Word, Excel, PowerPoint, and Outlook messages can all be sent directly** — they fall under the "Doc text" kind. Legacy Excel workbooks use `.xls`, and Outlook messages use `.msg`. Formats not in the table (like zip) can't be sent.
 
 There's no size limit on attachments: files are written straight into this device's storage. When the device can't hold one, a prompt pops up titled "Not enough space on this device", with a body naming which file couldn't be saved and asking you to free up space and try again — that file isn't attached; the other attachments are unaffected.
 
@@ -44,7 +44,7 @@ The four kinds of attachments aren't sent the same way, and the differences are 
 | Image                     | The image itself              | Oversized ones are compressed first; there's a per-message count limit                                |
 | Text                      | The text in the file          | Anything beyond 32K characters is truncated                                                           |
 | File (pdf)                | The whole file                | Requires a model that supports document input; past the reading limit, the text read out of it goes instead |
-| Doc text (docx/xlsx/pptx) | The text read out of the file | The original stays on this device, so the assistant can finish reading it in batches                  |
+| Doc text (docx/xlsx/xls/pptx/msg) | The text read out of the file | The original stays on this device, so the assistant can finish reading it in batches                  |
 
 The last kind deserves one more word: Word, Excel, and PowerPoint files are **read into text in your own browser** before sending, and only the read-out body text goes out; the original stays on this device and never leaves your machine. For who each kind of content goes to and what you control, see [Privacy and Where Your Data Goes](#/docs/privacy).
 
@@ -53,6 +53,24 @@ The last kind deserves one more word: Word, Excel, and PowerPoint files are **re
 Wherever a file comes from — picking, pasting, taking a photo — it first becomes an attachment in the input field, then goes its own way by type; it's only really sent after you click **Send**.
 
 How big is 32K characters: everyday meeting notes and requirement summaries come nowhere near; a complete log accumulated over months easily exceeds it. An over-long file doesn't have to go in whole — excerpting the relevant passages and sending those works better.
+
+## Large files show processing feedback
+
+While an attachment is being written to this device, read, or converted, the composer immediately shows an **attachment processing** state. It disappears when your message is stored or preparation fails, and it does not invent a percentage. Large files can take time; there is no need to click Send repeatedly while this state is visible.
+
+![The composer showing processing feedback while preparing a large attachment](/docs-assets/attachments/en/S-attachments-10-processing.png)
+
+Processing feedback means the file is still being prepared, not that it has already been sent to the model.
+
+## A large workbook does not go into the model context wholesale
+
+For a large workbook, the assistant builds a table profile and uses structured queries to filter, deduplicate, aggregate, and pivot the **entire table locally**. The model receives fields, a small sample, and computed results rather than tens of thousands of raw rows. A preview may still contain only the first few dozen rows, while an export can contain the full result and multiple sheets. For the complete workflow, see [Case: Analyzing a Large Workbook](#/docs/case-large-table).
+
+Legacy `.xls` files are converted in local memory for reading. You do not need to save them as `.xlsx`, and no online conversion service is called; this does not mean legacy files support in-place template editing. Outlook `.msg` messages can be read for subject, sender, recipients, and body. Their HTML, scripts, and macros are not executed, and reading them never sends or modifies email.
+
+![XLS and MSG attachments entering the conversation as document content](/docs-assets/attachments/en/S-attachments-11-xls-msg.png)
+
+Legacy Excel workbooks and Outlook messages are read locally without rewriting the originals.
 
 ## Long documents get read in batches
 

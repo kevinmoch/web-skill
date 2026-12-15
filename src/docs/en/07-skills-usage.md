@@ -84,6 +84,19 @@ When you ask for changes to a ready-made artifact, the assistant doesn't fine-tu
 
 Asked twice in the same session: the vague ask activated the ready-made skill, the scoped ask activated the made-on-the-spot one — the two side-by-side skill badges show different names. Sample run output; your actual output will differ.
 
+## Where skills come from, and how they differ from tools
+
+Beyond the Demo's built-in skills, you will encounter these sources:
+
+| Source | When to use it | Where to manage it |
+| --- | --- | --- |
+| Built-in or manually installed | Your system provides them, or you install an archive, URL, or folder | [Skill Management](#/docs/console-skills) |
+| Skill market | Search published skills, inspect details and installation checks, or publish your own | [Skill Market and Publishing](#/docs/skill-market) |
+| Generated from a conversation | Turn a successful process into a formal skill, subject to review before use | [Turning What You Just Did into a Skill](#/docs/case-skill-lifecycle) |
+| Workspace tools | When built-in tools and skills cannot handle a specialized step, the assistant creates a lightweight tool it can reuse later | [Workspace Tools and Session Scratch](#/docs/workspace-tools) |
+
+A workspace tool **is not a new formal skill**: it does not go through market or governance publishing, but it still receives a sandbox validation, source management, previous-version restore, and deletion confirmation. A package containing Python, Shell, or other scripts that browsers cannot execute directly can be converted into a dual-version JS skill with your consent during installation or import. The original package is preserved, and the converted version does not claim the original publisher's signature.
+
 ## It can delegate sub-tasks to run in parallel
 
 In a complex task, the assistant can **hand the independent sub-tasks to several sub-agents at the same time**, instead of finishing one before starting the next. Sub-tasks beyond that lane count wait in a queue and start when a slot frees up — this doesn't cause an error.

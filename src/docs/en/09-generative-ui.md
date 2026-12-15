@@ -36,6 +36,8 @@ Trend, share, and comparison answers get charts, often with a few metric cards a
 
 Charts and metric cards can be mixed together. Sample run output; your actual output will differ.
 
+Charts now support declarative combinations such as bar-and-line, dual-axis, area, and scatter, plus more explicit axis, label, and series settings for native charts. Dangerous keys, functions, event handlers, and custom executable code do not become executable because of this flexibility. Canvas text follows the container color in dark answers instead of staying an unreadable fixed gray.
+
 ### Form
 
 When the assistant needs several pieces of information at once, besides popping up a fixed card (see [Six Interaction Cards](#/docs/interactions)), it may also draw the form right into the answer: text boxes, dropdowns, dates, checkboxes — fill it in and click submit. Item groups that can be repeated carry "Add" and "Remove" buttons. When a dropdown shows "No options are available for this field.", the option list is empty — it isn't broken; just tell it in words instead.
@@ -43,6 +45,8 @@ When the assistant needs several pieces of information at once, besides popping 
 ![A form answer: fields can be filled in directly, and item groups can be added and removed](/docs-assets/generative-ui/en/S-genui-03-form.png)
 
 A form drawn into an answer; below an empty field there may be a line with a suggested value — see below. Sample run output; your actual output will differ.
+
+When streaming updates change a form's structure, values already entered into its current controls are preserved; newly added fields can still use their new defaults. Submission reads the actual current control values rather than overwriting them with a stale empty model.
 
 ### Kanban
 
@@ -66,7 +70,7 @@ Tables, charts, and kanbans are for looking at: sorting, paging ("Previous page"
 
 Hidden in forms is a rarely discovered convenience: **suggested values**. While a field is still empty, a line of small text may appear below it: it starts with "Suggested:", followed by a value, sometimes with a reason in parentheses, and ends with a "Use" button. Click "Use" and the value goes into the field; don't click and it isn't filled — it never writes itself in, so if it looks wrong just ignore it. When the field already has content, this line doesn't appear.
 
-![The suggested-value line under a form field: starting with "Suggested:", ending with a "Use" button](/docs-assets/generative-ui/zh/S-genui-08-suggestion.png)
+![The suggested-value line under a form field: starting with "Suggested:", ending with a "Use" button](/docs-assets/generative-ui/en/S-genui-08-suggestion.png)
 
 What the suggested-value line really looks like. Sample run output; your actual output will differ.
 
@@ -84,7 +88,7 @@ When you page back to it, the buttons no longer work, and the notice is attached
 
 A repeatable item group in a form, under certain renderers, shows only the first group, with a notice line: "This renderer shows only the first item of a repeatable group." The first group can still be filled in and submitted normally; the rest aren't lost — this renderer just can't draw them. The renderer is chosen by your system in the Console under "Settings → Generative UI" (see [Settings](#/docs/console-settings)); switch to another and you can see them all. In the Chinese interface, certain renderers show this notice as 「当前渲染档只显示重复组的第一项。」 — it's the same notice.
 
-![An item group showing only the first group, with "This renderer shows only the first item of a repeatable group." below](/docs-assets/generative-ui/zh/S-genui-07-array-first-item.png)
+![An item group showing only the first group, with "This renderer shows only the first item of a repeatable group." below](/docs-assets/generative-ui/en/S-genui-07-array-first-item.png)
 
 Showing only the first group is a limitation of the renderer, not lost data.
 
