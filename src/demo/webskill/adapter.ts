@@ -101,6 +101,8 @@ export function createAgileHostCapabilities(
     skillRoots: runtime.skillRoots,
     workspaceTools: runtime.workspaceTools,
     workspaceRoot: '/workspace/tools',
+    scheduler: { runtime: runtime.webScheduler.runtime, admin: runtime.webScheduler.admin },
+    localWorkspaces: runtime.localWorkspaces.runtime,
     navigation: {
       openConsole: () => deps.navigate.toConsole(),
       openConsoleTrace: (runId) => deps.navigate.toTrace(runId),

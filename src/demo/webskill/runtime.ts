@@ -1,13 +1,14 @@
-import { BrowserWorkerScriptExecutor, OpfsProvider, isOpfsAvailable } from '@webskill/sdk/browser';
+import { BrowserWorkerScriptExecutor, OpfsProvider, createBrowserLocalWorkspacePorts, isOpfsAvailable } from '@webskill/sdk/browser';
 import { createLocalStorageRuntimeConfigStore, sandboxExecutorDeps } from '@webskill/chatbot';
 import { FsWorkspaceToolStore, createExecutorScriptValidator } from '@webskill/sdk/agent';
 import type { RuntimeConfig, RuntimeConfigStore } from '@webskill/chatbot';
-import { CandidateStore, createCandidateSink } from '@webskill/sdk/governance';
+import { CandidateStore, FsAuditLog, createCandidateSink } from '@webskill/sdk/governance';
 import type { FileSystemProvider } from '@webskill/sdk';
 import type { SerializingMemoryStore } from '@webskill/sdk';
 import { seedBuiltinSkills } from './seedSkills';
 import { createFieldHistory } from './fieldHistory';
 import { withConfigDefaults } from './configDefaults';
+import { createWebScheduler, type WebSchedulerHandle } from './webScheduler';
 
 const OPFS_ROOT = 'agile-demo';
 const RUNTIME_CONFIG_KEY = 'agile.webskill.runtime-config';
@@ -122,6 +123,10 @@ export interface AgileWebSkillRuntime {
   skillRoots: string[];
   /** 0.38.0：chatbot 与 Console 共用同一份工作空间工具存储 */
   workspaceTools: FsWorkspaceToolStore;
+  /** 0.40.0：定时任务运行时（浏览器跨标签页领导者锁）与 Console 管理端口 */
+  webScheduler: WebSchedulerHandle;
+  /** 0.40.0：本地工作区运行时与 Console 管理端口（同源 IndexedDB/BroadcastChannel） */
+  localWorkspaces: ReturnType<typeof createBrowserLocalWorkspacePorts>;
 }
 
 let cached: Promise<AgileWebSkillRuntime> | undefined;
@@ -157,8 +162,30 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
   await seedBuiltinSkills(storage);
 
   const fieldHistory = createFieldHistory(storage);
+  const audit = new FsAuditLog({ root: MANAGED_ROOT, fs: storage });
+  const webScheduler = createWebScheduler({
+    fs: storage,
+    root: '/chat/schedules',
+    namespace: 'agile-webskill',
+    audit
+  });
+  await webScheduler.start();
+  const localWorkspaces = createBrowserLocalWorkspacePorts({
+    fs: storage,
+    backupRoot: '/chat/local-workspace-backups',
+    audit
+  });
 
-  return { storage, runtimeConfig, skillCandidates, fieldHistory, skillRoots: [...SKILL_ROOTS], workspaceTools };
+  return {
+    storage,
+    runtimeConfig,
+    skillCandidates,
+    fieldHistory,
+    skillRoots: [...SKILL_ROOTS],
+    workspaceTools,
+    webScheduler,
+    localWorkspaces
+  };
 }
 
 async function ensureSkillRoots(fs: FileSystemProvider): Promise<void> {

@@ -2,7 +2,8 @@
   "agentRuntime": {
     "agentCapabilities": {
       "skillGeneration": true,
-      "generativeUi": true
+      "generativeUi": true,
+      "schedules": true
     },
     "multimodal": {
       "imageAttachments": true,

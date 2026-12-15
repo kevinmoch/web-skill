@@ -285,6 +285,11 @@ export const SkillCenterScreen: React.FC<{
         {...(screenParams?.candidateId !== undefined
           ? { focusCandidateId: screenParams.candidateId }
           : {})}
+        scheduler={runtime!.webScheduler.admin}
+        localWorkspaces={runtime!.localWorkspaces.admin}
+        onOpenSession={(sessionId) => {
+          void engineRef.current?.selectSession(sessionId);
+        }}
         onAppearanceChange={onAppearanceChange}
       />
     </div>
