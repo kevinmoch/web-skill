@@ -5,6 +5,8 @@ import path, { resolve } from "node:path";
 import { defineConfig, type Plugin } from "vite";
 import { viewerCspHeader } from "@webskill/sdk/browser";
 import { webskillConfig } from "@webskill/chatbot/vite";
+import { parseChannelHostConfig } from "@webskill/sdk/channel";
+import { parseConnectorHostConfig } from "@webskill/sdk/connector";
 // 纯 JS 市场配置插件，与 Vite 共用同一份实现
 import { marketConfigModule } from "./scripts/marketConfigPlugin.mjs";
 
@@ -262,7 +264,64 @@ export function webskillConfigFile(withModels: boolean): string {
   return out;
 }
 
+
+const CHANNEL_CONFIG_MODULE = "virtual:webskill-channel-config";
+const CONNECTOR_CONFIG_MODULE = "virtual:webskill-connector-config";
+
+function channelConfigModule(configFile: string): Plugin {
+  const resolved = `\0${CHANNEL_CONFIG_MODULE}`;
+  let enabledKinds: string[] = [];
+  let welinkGatewayUrl: string | undefined;
+  return {
+    name: "webskill-channel-config",
+    configResolved() {
+      let raw: string;
+      try {
+        raw = readFileSync(configFile, "utf8");
+      } catch {
+        enabledKinds = [];
+        welinkGatewayUrl = undefined;
+        return;
+      }
+      const hostConfig = parseChannelHostConfig(JSON.parse(raw));
+      enabledKinds = [...hostConfig.enabledKinds];
+      const defaults = hostConfig.fieldDefaults as Record<string, { gatewayUrl?: string } | undefined>;
+      welinkGatewayUrl = defaults.welink?.gatewayUrl;
+    },
+    resolveId: (id) => (id === CHANNEL_CONFIG_MODULE ? resolved : undefined),
+    load: (id) =>
+      id === resolved
+        ? `export const ENABLED_CHANNEL_KINDS = ${JSON.stringify(enabledKinds)};\n` +
+          `export const WELINK_GATEWAY_URL = ${JSON.stringify(welinkGatewayUrl)};\n`
+        : undefined,
+  };
+}
+
+function connectorConfigModule(configFile: string): Plugin {
+  const resolved = `\0${CONNECTOR_CONFIG_MODULE}`;
+  let hostConfig: unknown = parseConnectorHostConfig({});
+  return {
+    name: "webskill-connector-config",
+    configResolved() {
+      let raw: string;
+      try {
+        raw = readFileSync(configFile, "utf8");
+      } catch {
+        hostConfig = parseConnectorHostConfig({});
+        return;
+      }
+      hostConfig = parseConnectorHostConfig(JSON.parse(raw));
+    },
+    resolveId: (id) => (id === CONNECTOR_CONFIG_MODULE ? resolved : undefined),
+    load: (id) =>
+      id === resolved
+        ? `export const CONNECTOR_HOST_CONFIG = ${JSON.stringify(hostConfig)};\n`
+        : undefined,
+  };
+}
+
 export default defineConfig(({ command }) => {
+  const configFile = webskillConfigFile(command === "serve");
   return {
     plugins: [
       react(),
@@ -270,9 +329,12 @@ export default defineConfig(({ command }) => {
       viewerRoute(),
       // 只有 dev 带模型与 key；`pnpm build` 的产物结构上就不含凭据，不靠 CI 上恰好没有那个文件
       webskillConfig({
-        file: webskillConfigFile(command === "serve"),
+        file: configFile,
         secrets: command === "serve" ? "bake" : "omit",
+        hostSections: ["channels", "connectors"],
       }),
+      channelConfigModule(configFile),
+      connectorConfigModule(configFile),
       marketConfigModule({ file: path.resolve(__dirname, "market.json") }),
       {
         name: "demo-rewrite",

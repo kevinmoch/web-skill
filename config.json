@@ -20,6 +20,9 @@
     },
     "documentSurface": true
   },
+  "mcp": {
+    "endpoints": []
+  },
   "quickPrompts": {
     "limit": 10,
     "items": [
@@ -113,5 +116,23 @@
   },
   "appearance": {
     "theme": "dark"
+  },
+  "channels": {
+    "weixin": {
+      "enabled": true
+    },
+    "welink": {
+      "enabled": true,
+      "gatewayUrl": "ws://api.inner.welink.huawei.com/appstore-gateway/ws/agent"
+    }
+  },
+  "connectors": {
+    "welink": {
+      "enabled": true,
+      "mcpUrl": "http://127.0.0.1:8062/mcp",
+      "transport": "streamable-http",
+      "allowHttp": true,
+      "allowPrivateHosts": true
+    }
   }
 }

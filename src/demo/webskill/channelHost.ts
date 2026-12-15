@@ -5,6 +5,10 @@ import type {
   ChannelKind,
   ChannelStore,
 } from "@webskill/sdk/channel";
+import {
+  ENABLED_CHANNEL_KINDS,
+  WELINK_GATEWAY_URL,
+} from "virtual:webskill-channel-config";
 import { LocalStorageChannelStore } from "./channelStore";
 
 export interface WebSkillChannelHostOptions {
@@ -13,10 +17,22 @@ export interface WebSkillChannelHostOptions {
   resume?: boolean;
 }
 
-const ENABLED_CHANNEL_KINDS = ["weixin", "welink", "qq", "wecom", "feishu", "yuanbao", "dingtalk", "telegram", "discord", "mqtt"] as const;
-
 function channelFactories(): readonly ChannelDriverFactory[] {
-  return BUILTIN_FACTORIES;
+  if (WELINK_GATEWAY_URL === undefined) return BUILTIN_FACTORIES;
+  return BUILTIN_FACTORIES.map((factory) => {
+    if (factory.kind !== "welink") return factory;
+    return {
+      ...factory,
+      descriptor: {
+        ...factory.descriptor,
+        fields: factory.descriptor.fields.map((field) =>
+          field.key === "gatewayUrl"
+            ? { ...field, defaultValue: WELINK_GATEWAY_URL }
+            : field,
+        ),
+      },
+    };
+  });
 }
 
 export async function createWebSkillChannelHost(

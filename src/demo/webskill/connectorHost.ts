@@ -10,6 +10,7 @@ import {
   type ConnectorRecord,
   type ConnectorStore
 } from '@webskill/sdk/connector';
+import { CONNECTOR_HOST_CONFIG } from 'virtual:webskill-connector-config';
 import {
   EndpointRegistry,
   McpRuntimePlugin,
@@ -22,18 +23,6 @@ import {
 } from '@webskill/sdk/mcp';
 import { WebSkillError, type ExternalToolSource, type FileSystemProvider, type ToolCallContext, type ToolResult } from '@webskill/sdk';
 
-const DEFAULT_CONNECTOR_HOST_CONFIG: ConnectorHostConfig = {
-  disabledIds: [],
-  fieldDefaults: {
-    welink: {
-      mcpUrl: 'http://127.0.0.1:8062/mcp',
-      transport: 'streamable-http',
-      allowHttp: true,
-      allowPrivateHosts: true
-    }
-  },
-  defaultEnabledIds: ['welink']
-};
 
 const STORAGE_KEY = 'webskill.extension.connectors.v2';
 
@@ -159,7 +148,7 @@ function createBrowserOAuthHost(): ConnectorOAuthHost | undefined {
 export async function runConnectorBootstrapMigration(
   store: PersistentConnectorStore,
   legacyMcpStore?: RemoteEndpointStore,
-  hostConfig: ConnectorHostConfig = DEFAULT_CONNECTOR_HOST_CONFIG
+  hostConfig: ConnectorHostConfig = CONNECTOR_HOST_CONFIG
 ): Promise<boolean> {
   let migrated = false;
   const meta = await store.getMetadata();
@@ -498,7 +487,7 @@ export function createBrowserConnectorHost(options?: {
   const oauthHost = createBrowserOAuthHost();
   const host = createConnectorHost({
     store: gatedStore,
-    hostConfig: DEFAULT_CONNECTOR_HOST_CONFIG,
+    hostConfig: CONNECTOR_HOST_CONFIG,
     ...(oauthHost ? { oauthHost } : {}),
     ...(options?.audit ? { audit: options.audit } : {}),
     probeMcp: (spec) => mcpPool.probe(spec),
