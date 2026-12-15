@@ -288,6 +288,7 @@ export const SkillCenterScreen: React.FC<{
         scheduler={runtime!.webScheduler.admin}
         localWorkspaces={runtime!.localWorkspaces.admin}
         connectors={runtime!.connectorHost.admin}
+        channels={runtime!.channelHost.admin}
         onOpenSession={(sessionId) => {
           void engineRef.current?.selectSession(sessionId);
         }}

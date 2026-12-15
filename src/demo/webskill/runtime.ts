@@ -10,6 +10,7 @@ import { createFieldHistory } from './fieldHistory';
 import { createConfiguredRemoteEndpoints, withConfigDefaults } from './configDefaults';
 import { createWebScheduler, type WebSchedulerHandle } from './webScheduler';
 import { createBrowserConnectorHost } from './connectorHost';
+import { createWebSkillChannelHost } from './channelHost';
 
 const OPFS_ROOT = 'agile-demo';
 const RUNTIME_CONFIG_KEY = 'agile.webskill.runtime-config';
@@ -130,6 +131,8 @@ export interface AgileWebSkillRuntime {
   localWorkspaces: ReturnType<typeof createBrowserLocalWorkspacePorts>;
   /** 0.40.0：第三方连接器运行时与控制端口 */
   connectorHost: ReturnType<typeof createBrowserConnectorHost>;
+  /** 0.40.0：10 条浏览器原生通道运行时与控制端口 */
+  channelHost: Awaited<ReturnType<typeof createWebSkillChannelHost>>;
 }
 
 let cached: Promise<AgileWebSkillRuntime> | undefined;
@@ -182,6 +185,7 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
     legacyMcpStore: createConfiguredRemoteEndpoints('agile', RUNTIME_CONFIG_STORAGE_KEY),
     audit
   });
+  const channelHost = await createWebSkillChannelHost();
 
   return {
     storage,
@@ -192,7 +196,8 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
     workspaceTools,
     webScheduler,
     localWorkspaces,
-    connectorHost
+    connectorHost,
+    channelHost
   };
 }
 

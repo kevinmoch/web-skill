@@ -104,6 +104,7 @@ export function createAgileHostCapabilities(
     scheduler: { runtime: runtime.webScheduler.runtime, admin: runtime.webScheduler.admin },
     localWorkspaces: runtime.localWorkspaces.runtime,
     connectors: runtime.connectorHost.runtime,
+    channels: runtime.channelHost.runtime,
     navigation: {
       openConsole: () => deps.navigate.toConsole(),
       openConsoleTrace: (runId) => deps.navigate.toTrace(runId),
