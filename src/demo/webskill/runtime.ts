@@ -7,8 +7,9 @@ import type { FileSystemProvider } from '@webskill/sdk';
 import type { SerializingMemoryStore } from '@webskill/sdk';
 import { seedBuiltinSkills } from './seedSkills';
 import { createFieldHistory } from './fieldHistory';
-import { withConfigDefaults } from './configDefaults';
+import { createConfiguredRemoteEndpoints, withConfigDefaults } from './configDefaults';
 import { createWebScheduler, type WebSchedulerHandle } from './webScheduler';
+import { createBrowserConnectorHost } from './connectorHost';
 
 const OPFS_ROOT = 'agile-demo';
 const RUNTIME_CONFIG_KEY = 'agile.webskill.runtime-config';
@@ -127,6 +128,8 @@ export interface AgileWebSkillRuntime {
   webScheduler: WebSchedulerHandle;
   /** 0.40.0：本地工作区运行时与 Console 管理端口（同源 IndexedDB/BroadcastChannel） */
   localWorkspaces: ReturnType<typeof createBrowserLocalWorkspacePorts>;
+  /** 0.40.0：第三方连接器运行时与控制端口 */
+  connectorHost: ReturnType<typeof createBrowserConnectorHost>;
 }
 
 let cached: Promise<AgileWebSkillRuntime> | undefined;
@@ -175,6 +178,10 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
     backupRoot: '/chat/local-workspace-backups',
     audit
   });
+  const connectorHost = createBrowserConnectorHost({
+    legacyMcpStore: createConfiguredRemoteEndpoints('agile', RUNTIME_CONFIG_STORAGE_KEY),
+    audit
+  });
 
   return {
     storage,
@@ -184,7 +191,8 @@ async function assemble(): Promise<AgileWebSkillRuntime> {
     skillRoots: [...SKILL_ROOTS],
     workspaceTools,
     webScheduler,
-    localWorkspaces
+    localWorkspaces,
+    connectorHost
   };
 }
 
