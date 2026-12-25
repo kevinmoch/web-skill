@@ -35,7 +35,6 @@ type ChannelPacket = RpcRequest | RpcResponse | BroadcastEventMessage;
 const LEASE_TTL_MS = 15_000;
 const LEASE_HEARTBEAT_MS = 5_000;
 const FAST_RPC_TIMEOUT_MS = 10_000;
-const RUN_NOW_RPC_TIMEOUT_MS = 16 * 60_000;
 
 interface LeaseRecord {
   readonly owner: string;
@@ -284,7 +283,7 @@ export function createWebScheduler(deps: {
       : undefined;
   const pendingRpc = new Map<
     string,
-    { resolve: (v: unknown) => void; reject: (e: unknown) => void; timer: ReturnType<typeof setTimeout> }
+    { resolve: (v: unknown) => void; reject: (e: unknown) => void; timer?: ReturnType<typeof setTimeout> }
   >();
   const proxyListeners = new Set<(event: SchedulerEvent) => void>();
 
@@ -309,7 +308,7 @@ export function createWebScheduler(deps: {
       if (msg.kind === 'rpc-res') {
         const pending = pendingRpc.get(msg.requestId);
         if (!pending) return;
-        clearTimeout(pending.timer);
+        if (pending.timer !== undefined) clearTimeout(pending.timer);
         pendingRpc.delete(msg.requestId);
         if (msg.ok) pending.resolve(msg.result);
         else {
@@ -351,19 +350,22 @@ export function createWebScheduler(deps: {
     }
     const requestId = `rpc-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
     return new Promise<T>((resolve, reject) => {
-      const timer = setTimeout(() => {
-        pendingRpc.delete(requestId);
-        reject(
-          new WebSkillError(
-            'SCHEDULE_UNAVAILABLE',
-            `Timed out waiting (${timeoutMs}ms) for leader tab response to "${method}".`
-          )
-        );
-      }, timeoutMs);
+      const timer =
+        timeoutMs === Number.POSITIVE_INFINITY
+          ? undefined
+          : setTimeout(() => {
+              pendingRpc.delete(requestId);
+              reject(
+                new WebSkillError(
+                  'SCHEDULE_UNAVAILABLE',
+                  `Timed out waiting (${timeoutMs}ms) for leader tab response to "${method}".`
+                )
+              );
+            }, timeoutMs);
       pendingRpc.set(requestId, {
         resolve: resolve as (v: unknown) => void,
         reject,
-        timer
+        ...(timer !== undefined ? { timer } : {})
       });
       bc.postMessage({ kind: 'rpc-req', requestId, method, args } satisfies RpcRequest);
     });
@@ -376,7 +378,7 @@ export function createWebScheduler(deps: {
     update: (id, patch, ctx) => rpcCall('update', [id, patch, ctx]),
     setEnabled: (id, enabled, ctx) => rpcCall('setEnabled', [id, enabled, ctx]),
     remove: (id, ctx) => rpcCall('remove', [id, ctx]),
-    runNow: (id, ctx) => rpcCall('runNow', [id, ctx], RUN_NOW_RPC_TIMEOUT_MS),
+    runNow: (id, ctx) => rpcCall('runNow', [id, ctx], Number.POSITIVE_INFINITY),
     cancelRun: (id, ctx) => rpcCall('cancelRun', [id, ctx]),
     listHistory: (id, limit) => rpcCall('listHistory', [id, limit]),
     previewNextRun: (input) => host.admin.previewNextRun(input),
