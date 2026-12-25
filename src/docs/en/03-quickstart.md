@@ -82,6 +82,6 @@ This chapter's five steps are done the same way in both forms. The Demo itself i
 
 **It shows "Run stopped because the model request failed".** Most likely a network or model-configuration problem. Check your network first, then hover over your message and click **Retry**; if you've configured a model yourself, check the configuration following [Choosing a Model](#/docs/models).
 
-**It replied with plain text — no data pulled, no analysis.** Most likely the current model can't call tools. Look at the model capability badges in the input area; if they show "No tools", switch to another model and send the same sentence again.
+**It replied with plain text — no data pulled, no analysis.** Most likely the current model can't call tools. Check **Supports tool calling** on the Console's LLM page; switch to another model (or turn it on) and send the same sentence again.
 
 **You changed your mind mid-generation.** Click **Stop** (the same button that was Send) — what's already generated stays; or simply send a new message with a different ask.

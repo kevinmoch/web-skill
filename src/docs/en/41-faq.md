@@ -41,7 +41,7 @@ When in doubt, do the generic thing first: "Dismiss this and try again. Open the
 
 **It sits still, as if waiting for something.** Most likely a card has popped up and is waiting for your answer: scroll up, find the unanswered one, answer it, and the run continues. If you can't find the card, click **Go to form** next to "Waiting for your input: …" above the input area to jump back to it — see [Six Interaction Cards](#/docs/interactions).
 
-**It suddenly only chats — no skills, no page reading.** The current model doesn't support tools: check whether the model capability badge shows **No tools**, and switch to a model with a **Tools** badge; if it's a model you configured yourself, also check whether its "Supports tool calling" toggle got turned off on the LLM page. See [Choosing a Model](#/docs/models).
+**It suddenly only chats — no skills, no page reading.** The current model may have tool calling off: check **Supports tool calling** on the LLM page for the current model, and switch to a model with tools or turn it on. For Chrome built-in, check the Prompt API result and tool preference. See [Choosing a Model](#/docs/models).
 
 ## The run stopped midway
 
@@ -71,7 +71,7 @@ Every early stop comes with a one-line reason on the interface. The full list of
 
 ## Can't send images / can't use voice
 
-**An image attachment is refused, or the photo button is greyed out.** Two common causes: the image attachment toggle is off — turn on **Image attachments** under Settings → Multimodal; or the current model doesn't accept images — switch to a model whose capability badges include **Images**. See [Attachments, Images, Voice, and Camera](#/docs/attachments) and [Choosing a Model](#/docs/models).
+**An image attachment is refused, or the photo button is greyed out.** Two common causes: the image attachment toggle is off — turn on **Image attachments** under Settings → Multimodal; or the current model doesn't accept images — switch to a model whose **Supports image input** is on. See [Attachments, Images, Voice, and Camera](#/docs/attachments) and [Choosing a Model](#/docs/models).
 
 **Voice or camera says the browser denied it.** Follow the prompt to allow the microphone or camera in the browser's site permission settings, then try again. On the extension version you first grant it once in the regular tab it opens automatically before the sidebar can use it — see [Attachments, Images, Voice, and Camera](#/docs/attachments).
 
@@ -129,7 +129,7 @@ Every early stop comes with a one-line reason on the interface. The full list of
 - **Your first upload has no identity.** Follow the guidance to create an alias in the target market's My publications view; there is no deployment-wide shared token to find. Restore a lost identity from its encrypted backup — the alias alone cannot reclaim it.
 - **A skill containing Python/Shell cannot run.** Choose browser-JS conversion during installation or import and review the result. Native dependencies that cannot be ported are reported honestly. Export the original archive from Versions; see [Governance and Review](#/docs/console-governance).
 - **The assistant does not create tools.** Check **Workspace tools** under Settings → Agent Runtime, then inspect validation failures on the workspace page. Ordinary large-table aggregation should use the local query tool first. See [Workspace Tools](#/docs/workspace-tools).
-- **Chat cannot create a scheduled task.** Scheduled task tools are off by default; enable them first, then approve creation and immediate execution. If a task does not fire, check side-panel executor availability, one-time-task expiry, and quota. See [Scheduled Tasks](#/docs/schedules).
+- **Chat cannot create a scheduled task.** Scheduled task tools are on by default for this host; check the switch if needed, then approve creation and immediate execution. If a task does not fire, check side-panel executor availability, one-time-task expiry, and quota. See [Scheduled Tasks](#/docs/schedules).
 - **A scheduled task produced no result.** Open its detail history and error code, then follow the run or session link. Browser shutdown, an offline side panel, and execution timeout can all affect it; there is no 24/7 promise.
 - **A local workspace cannot read or write.** Check browser permission, the workspace master switch, read/create/overwrite switches, and overwrite-confirmation policy separately. After a folder move, deletion, or external edit, follow reauthorization or conflict guidance. See [Local Workspaces](#/docs/local-workspaces).
 - **A channel is connected but does not reply.** Transport connection does not mean the Agent is online. Open the side panel to drain the queue, then check the sender allowlist and full-capability switch. WeChat, WeLink, and other platforms have different offline and outbound-window rules. See [Channels](#/docs/channels).

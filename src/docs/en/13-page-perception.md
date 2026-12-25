@@ -71,7 +71,7 @@ The answer states content from inside the documents — proof it really followed
 Three boundaries:
 
 - **Word and Excel yield the body text read out of them** — layout, comments, headers and footers aren't included, same as when you upload an attachment by hand; see [Attachments, Images, Voice, and Camera](#/docs/attachments). A pdf goes to the model in full; when the model doesn't accept documents, it errors and suggests switching models or using a Word link instead.
-- **Defect screenshots count as images on the page**: they need **Page image capture** turned on first and a model badge showing "Images"; the switch is in "Images on the page" below.
+- **Defect screenshots count as images on the page**: they need **Page image capture** turned on first and the model's **Supports image input** enabled; the switch is in "Images on the page" below.
 - **It reads the links that appear on the page.** Documents on the same website are read directly; when a link points to another website, a "Confirmation" card pops up first every time, with the full address to be fetched written on the card — it fetches only after you agree.
 
 ![The "Confirmation" card that pops up before reading a document from another website, with the full address to be fetched written on the card](/docs-assets/page-perception/en/S-perception-07-cross-origin-confirm.png)
@@ -125,7 +125,7 @@ Once it's on, reads show a few extra counts:
 
 Captured, omitted, and failed are counted separately, not merged into one number.
 
-Turn the switch back off and text is still read while not a single image is sent. Note that each message has count and size limits for images, and the current model has to accept images — the badge must show "Images", otherwise it can't make sense of images even with the switch on. See [Choosing a Model](#/docs/models).
+Turn the switch back off and text is still read while not a single image is sent. Note that each message has count and size limits for images, and the current model has to accept images — **Supports image input** must be on, otherwise it can't make sense of images even with the switch on. See [Choosing a Model](#/docs/models).
 
 When the current model can't see images, there's one fallback: images it runs into while reading documents (Word, PDF, and the like) can, with your consent, be handed to a connection that can see images, which describes them first before they're used further. **Explicitly asking it to describe images on the page** uses this same vision-delegation path. A card pops up before the hand-off, stating how many images and to which connection they'd go; refuse and nothing is sent — it treats this turn as if it hadn't seen the images and carries on as usual.
 
@@ -165,4 +165,4 @@ Bigger capability, same constraints: password values still aren't read, the imag
 
 **It says it can't find an option you can clearly see.** Some pages paint pop-up overlays (like the cells of a date picker) in positions it can't read. This is a known boundary, not careless reading — click those cells yourself, or have it fill the input field directly instead.
 
-**A notice says {count} could not be read.** Individual images failed, usually for exceeding the size limit; the text part is unaffected. When you need it to look at images, confirm **Page image capture** is on and the model capability badge shows "Images".
+**A notice says {count} could not be read.** Individual images failed, usually for exceeding the size limit; the text part is unaffected. When you need it to look at images, confirm **Page image capture** is on and the model's **Supports image input** is enabled.

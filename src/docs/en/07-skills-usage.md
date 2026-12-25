@@ -169,7 +169,7 @@ Skill usage is the same in both: the same ways to trigger, the same skill badge 
 
 ## When something goes wrong
 
-**The assistant just chats in plain text without using a skill.** Usually it judged that the task doesn't need one — be specific about the artifact you want ("make it a weekly report", "generate a dashboard") and ask again. If the current model's capability badge shows "No tools", it can't call skills at all; switch to another model and try again — see [Choosing a Model](#/docs/models).
+**The assistant just chats in plain text without using a skill.** Usually it judged that the task doesn't need one — be specific about the artifact you want ("make it a weekly report", "generate a dashboard") and ask again. If the current model has **Supports tool calling** off on the Console's LLM page, it can't call skills at all; turn it on or switch to another model and try again — see [Choosing a Model](#/docs/models).
 
 **A skill failed halfway through.** The message gives the failure reason; click **Retry** to run it again. If it keeps failing, check the details of that run in the Console's run history — see [Run History](#/docs/console-runs).
 

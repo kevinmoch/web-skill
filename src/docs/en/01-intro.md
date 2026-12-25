@@ -60,6 +60,6 @@ The assistant comes in two forms: the **web version** embedded in a website, and
 
 **You can't find the assistant on the page.** In the Demo, the entry is **Expand AI copilot** on the right edge of the page. In other systems, what the entry looks like and where it sits is up to that system — if you can't find it, ask the people who provide the system.
 
-**It only chats, it doesn't work.** Look at the model capability badges in the input area — when they show "No tools", it can't call skills; switch to another model and try again, see [Choosing a Model](#/docs/models).
+**It only chats, it doesn't work.** Check the Console's LLM page for the current model: if **Supports tool calling** is off, turn it on or switch to another model and try again; for Chrome built-in, also check the Prompt API result and tool preference. See [Choosing a Model](#/docs/models).
 
 **The data in its answer doesn't match what you see.** It pulled the data at the moment you asked; it doesn't know the page changed afterwards. Send the same sentence again and it will pull the latest data.

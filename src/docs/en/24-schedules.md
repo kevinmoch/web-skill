@@ -59,13 +59,13 @@ Each entry can be enabled, disabled, run immediately, edited, or deleted; an act
 
 ## Chat-based management needs an explicit switch
 
-Go to **Settings → Agent Runtime → Agent capabilities** and enable **Scheduled task tools**. This switch is off by default. The assistant can then query and manage tasks, while creation, material field changes, deletion, and immediate execution still require human confirmation.
+**Scheduled task tools** are on by default for this host. You can confirm or change the switch in **Settings → Agent Runtime → Agent capabilities**. The assistant can query and manage tasks, while creation, material field changes, deletion, and immediate execution still require human confirmation.
 
 ![The human-confirmation card before creating or changing a scheduled task in chat](/docs-assets/schedules/en/S-schedules-06-agent-confirm.png)
 
 The card identifies the task, schedule, and action. Denial means no write; limited changes such as a name-only edit follow the current policy.
 
-Scheduled execution is non-interactive: it cannot leave a confirmation card waiting indefinitely. An operation that requires interactive approval but is not allowed in a non-interactive run receives a structured refusal and an audit record. Scheduled agent runs use an independent **5-minute / 20-turn** budget rather than the regular conversation timeout.
+Scheduled execution is non-interactive: it cannot leave a confirmation card waiting indefinitely. An operation that requires interactive approval but is not allowed in a non-interactive run receives a structured refusal and an audit record. Scheduled agent runs inherit the current interaction **max turns** setting when no override is set (the system default is 1000 turns); a run has no overall time limit and can be cancelled manually. Per-tool timeouts and cancellation still apply.
 
 ## Run now, history, and unread results
 

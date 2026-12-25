@@ -28,7 +28,7 @@ The four sources merge into the same capability list; whichever source isn't con
 - If the service gave you a dedicated address, fill in **Base URL (optional)**, and put the key in **API key** — after saving, the list never shows it in plain text
 - Click **Test connection** to run a real probe: "Endpoint reachable" or "Endpoint unreachable or not configured", and whether "Streaming supported" — each with a stated reason
 - Use **Use as default** to designate the default model for new sessions; removing asks for one more confirmation
-- Drag the handle on the left of a row to reorder it, or focus the handle and use the up and down arrow keys (the hint reads: "Move {label} — drag, or press the up and down arrow keys"). With two or more models in the list, the top of the page spells out what this order governs: "This order is your preference order. When the model in use cannot read images, the topmost image-capable model here is the one asked to describe them." — what the capability badges mean: [Choosing a Model](#/docs/models)
+- Drag the handle on the left of a row to reorder it, or focus the handle and use the up and down arrow keys (the hint reads: "Move {label} — drag, or press the up and down arrow keys"). With two or more models in the list, the top of the page spells out what this order governs: "This order is your preference order. When the model in use cannot read images, the topmost image-capable model here is the one asked to describe them." — see the model settings in [Choosing a Model](#/docs/models)
 
 ![The LLM page: each model shows its display name, provider, and model name, and the default carries a badge](/docs-assets/console-connections/en/S-console-conn-01-models.png)
 
@@ -36,7 +36,7 @@ The default carries a Default badge; keys are never shown in plain text.
 
 **Typical use**: after getting an address and a key from a model provider — Add model, pick the provider, fill in Base URL and API key, click Test connection, see "Endpoint reachable", save, then Use as default. The first model automatically becomes the default; when you remove the default, the default falls to the first remaining entry.
 
-Two switches whose consequences you should know: turning off **Supports tool calling** reduces the model to plain chat — no skills, no page reading; turning off **Supports image input** means you can't send it images. The **Chrome built-in** option runs on this machine and needs no key, but doesn't support tool calling.
+Two switches whose consequences you should know: turning off **Supports tool calling** reduces the model to plain chat — no skills, no page reading; turning off **Supports image input** means you can't send it images. The **Chrome built-in** option runs on this machine and needs no key; its native tools depend on the browser Prompt API probe and the entry's tool preference.
 
 > **Extension only**: When the extension actually ships new model configuration, built-in entries synchronize their new fields by stable ID. Your own entries, explicit edits, and ordering are preserved. Older saved configurations can receive missing context-window or image-capability fields from a built-in entry without overwriting values you explicitly saved. API keys are not copied into the synchronization snapshot.
 
@@ -130,6 +130,6 @@ Page actions you checked "Don't ask again" for in the conversation are all liste
 
 - **An endpoint's status shows Failed.** The reason is written next to the status: a misspelled hostname, a service that isn't up, and rejected credentials each get their own wording. Fix it and click **Reconnect**; when unsure whether it gets through, click **Test**.
 - **The assistant says a tool is unavailable, or never mentions it at all.** Look up that tool in the **Endpoint Registry** on the **MCP Endpoints** page or on the **WebMCP Tools** page: has it been flipped to Disabled, or has its whole endpoint / source been turned off?
-- **The assistant suddenly only chats — no skills, no page reading.** Check on the **LLM** page whether the current model's **Supports tool calling** got turned off — without it the assistant is left with plain conversation. What the model capability badges mean: [Choosing a Model](#/docs/models).
+- **The assistant suddenly only chats — no skills, no page reading.** Check on the **LLM** page whether the current model's **Supports tool calling** got turned off — without it the assistant is left with plain conversation. See the model settings in [Choosing a Model](#/docs/models).
 - **The WebMCP Tools page shows "WebMCP is not available in this browser/environment."** The browser is too old or the experimental flag isn't on. This doesn't affect the tools your system provides through its own channel — only this browser channel is unusable.
 - **A temporary skill that was there yesterday is gone today.** It lives and dies with the page: switching pages or closing the tab makes it disappear, and it can't be found in the Library either — that's by design, not a loss.
